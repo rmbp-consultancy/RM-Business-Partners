@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="R&amp;M Business Partners E.I.R.L. Consultoría en sistemas de gestión ISO: implementación, auditorías, certificación, Normas Técnicas Peruanas, capacitación y digitalización.">
+<title>R&amp;M Consultoría</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: banda de marca roja con título dinámico, barra de pestañas fija y una vista visible a la vez (inicio, nosotros, servicios, datos-empresa, contacto). */
+:root{
+  --bg:#f7f2f1; --surface:#ffffff; --surface-2:#fbf6f5; --fg:#2b2224; --muted:#6a5c5f; --line:#e8dcdc;
+  --red-text:#a3001f; --red-soft:#fbe8e7; --gold:#e8b8c0; --heading:#2b2224; --ok:#1e9e5a;
+  --btn-a:#9c001c; --btn-b:#c4122f;
+  --hero-a:#7f0017; --hero-b:#a3001f; --hero-c:#8c001b; --on-hero:#ffffff;
+  --f-display:'Montserrat','Segoe UI',system-ui,sans-serif;
+  --f-body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#140e0f; --surface:#1e1617; --surface-2:#251b1c; --fg:#f3eaeb; --muted:#b9a8ab; --line:#3b2d2f;
+    --red-text:#ff9d96; --red-soft:#3a1c1d; --heading:#f3eaeb; --ok:#4cd08a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#140e0f; --surface:#1e1617; --surface-2:#251b1c; --fg:#f3eaeb; --muted:#b9a8ab; --line:#3b2d2f;
+  --red-text:#ff9d96; --red-soft:#3a1c1d; --heading:#f3eaeb; --ok:#4cd08a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:1.05rem;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero-a)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance}
+p{margin:0 0 .8rem}
+a{color:var(--red-text)}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Banda de marca */
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:var(--on-hero);border-bottom:5px solid var(--gold);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 24px);pointer-events:none}
+.hero .wrap{position:relative;padding-block:2.4rem 2.2rem;text-align:center}
+.hero h1{margin:0 0 .45rem;font-weight:800;font-size:clamp(1.65rem,4.6vw,2.7rem);line-height:1.15;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 auto;max-width:46rem;font-size:clamp(1rem,2.2vw,1.2rem);opacity:.92}
+
+/* Navegación */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:3px solid var(--red-text);box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.nav .wrap{display:flex;align-items:center;gap:.6rem;padding-block:.35rem}
+.brand{display:flex;align-items:center;gap:.55rem;white-space:nowrap;padding-right:.4rem}
+.logo{display:inline-block;padding:.1rem .55rem;border:2px solid var(--red-text);background:var(--surface);color:var(--red-text);font:800 1.15rem/1.25 var(--f-display);letter-spacing:-.01em}
+.logo.inv{background:var(--on-hero);border-color:var(--on-hero);color:var(--hero-b);font-size:1.6rem}
+.brandtxt{display:flex;flex-direction:column;line-height:1.2;font:600 .62rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:flex;gap:.2rem;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1rem;border-radius:10px 10px 0 0;border-bottom:3px solid transparent;color:var(--red-text);font:600 .95rem var(--f-display);text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.tab:hover{background:var(--red-soft);transform:translateY(-2px)}
+.tab.active{background:var(--red-soft);border-bottom-color:var(--gold);font-weight:700}
+.theme{flex:none;width:2.5rem;height:2.5rem;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--fg);cursor:pointer}
+.theme:hover{border-color:var(--red-text)}
+@media (max-width:760px){.brandtxt{display:none}.tab{padding:.7rem .75rem}}
+
+/* Vistas y paneles */
+main{padding-block:.4rem 2rem}
+.view{animation:rise .35s ease both}
+@keyframes rise{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(1.15rem,3vw,2.2rem);margin-block:1.6rem;box-shadow:0 8px 24px rgba(40,10,10,.06)}
+.panel>h2{position:relative;display:flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding-bottom:.75rem;border-bottom:2px solid var(--line);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:700;color:var(--heading)}
+.panel>h2 .i{color:var(--red-text)}
+.panel>h2::after{content:"";position:absolute;left:0;bottom:-2px;width:80px;height:3px;background:linear-gradient(90deg,var(--red-text),var(--gold))}
+.kicker{margin:0 0 .8rem;font:700 clamp(1.15rem,2.6vw,1.5rem)/1.3 var(--f-display);text-wrap:balance}
+.lead{font-size:1.15rem}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:1.2rem}
+.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:2rem;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* Tarjetas */
+.card{display:block;background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--red-text);border-radius:12px;padding:1.3rem;color:inherit;text-decoration:none;transition:transform .25s,border-top-color .25s,box-shadow .25s}
+a.card:hover,.card.lift:hover{transform:translateY(-5px);border-top-color:var(--gold);box-shadow:0 14px 28px rgba(40,10,10,.12)}
+.card h3{margin:.2rem 0 .45rem;font-size:1.15rem;color:var(--heading)}
+.card p{color:var(--muted);margin-bottom:.6rem}
+.card p.impact{color:var(--red-text);font-weight:600}
+.card p strong{color:var(--fg)}
+.card p.impact strong{color:var(--red-text)}
+.ico{width:2.7rem;height:2.7rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;margin-bottom:.6rem}
+.ico .i{width:1.3rem;height:1.3rem}
+.cat{margin:0 0 .15rem;font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--red-text)}
+.feat{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.35rem}
+.feat li{display:flex;gap:.5rem;align-items:flex-start;font-size:.97rem}
+.feat .i{color:var(--red-text);margin-top:.2em}
+.badge{display:inline-block;padding:.45rem 1rem;border:2px solid var(--red-text);border-radius:8px;background:var(--red-soft);color:var(--red-text);font:800 .85rem var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+
+/* Cifras */
+.stat{text-align:center;padding:1.1rem .6rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(1.9rem,4vw,2.6rem) var(--f-display);color:var(--red-text);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.95rem}
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.2rem}
+.team .block{padding:1.4rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.team .block b{display:block;font:800 clamp(2rem,5vw,3rem) var(--f-display);color:var(--red-text);line-height:1.1;margin-bottom:.4rem}
+.team .block p{margin:0 0 .8rem;color:var(--muted)}
+@media (max-width:760px){.team{grid-template-columns:minmax(0,1fr)}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.4rem;border:0;border-radius:8px;font:700 .95rem var(--f-display);color:#fff;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(176,0,0,.22);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(176,0,0,.3)}
+.btn.sm{padding:.6rem 1.1rem;font-size:.88rem}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--red-text)}
+.btn.gold{background:var(--gold);color:#2e2e2e;box-shadow:none}
+.btn.wa{background:#0f7a5f;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.mini{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:.15rem .6rem;font:600 .8rem var(--f-display);cursor:pointer}
+.mini:hover{border-color:var(--red-text)}
+
+/* Estado de atención */
+.pill{display:inline-flex;align-items:center;gap:.55rem;padding:.3rem .9rem;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-weight:600;font-size:.93rem}
+.pill .dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--muted)}
+.pill.on .dot{background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(30,158,90,.5)}70%{box-shadow:0 0 0 .55rem rgba(30,158,90,0)}100%{box-shadow:0 0 0 0 rgba(30,158,90,0)}}
+.info{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem}
+.info .ico{margin:0}
+.info>div{min-width:0}
+.info h3{margin:0 0 .25rem;font-size:1.05rem;color:var(--heading)}
+.info p{margin:0 0 .3rem}
+.val{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.val strong,.wrapany{overflow-wrap:anywhere}
+.hcard{text-align:center;padding:1.3rem;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);position:relative}
+.hcard .i{width:1.8rem;height:1.8rem;color:var(--red-text);margin-bottom:.4rem}
+.hcard h3{margin:0 0 .2rem;color:var(--heading);font-size:1.1rem}
+.hcard p{margin:0;color:var(--muted)}
+.hcard.today{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.hcard.today::after{content:"Hoy";position:absolute;top:.6rem;right:.7rem;font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#2e2e2e;border-radius:99px;padding:.1rem .55rem}
+
+/* Servicios: filtros y proceso */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.chipb{padding:.45rem .95rem;border:2px solid var(--line);border-radius:99px;background:var(--surface);color:var(--fg);font:600 .88rem var(--f-display);cursor:pointer;transition:background .2s,border-color .2s}
+.chipb:hover{border-color:var(--red-text)}
+.chipb[aria-pressed="true"]{background:var(--red-soft);border-color:var(--red-text);color:var(--red-text)}
+.count{margin:0 0 1.1rem;color:var(--muted);font-size:.93rem}
+.pasos{display:flex;flex-wrap:wrap;gap:.6rem}
+.paso{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1.1rem .5rem .5rem;border:2px solid var(--line);border-radius:99px;background:var(--surface);color:var(--fg);font:600 .95rem var(--f-display);cursor:pointer}
+.paso .n{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--fg);font-size:.85rem}
+.paso.done .n{background:var(--gold);color:#2e2e2e}
+.paso[aria-selected="true"]{border-color:var(--red-text)}
+.paso[aria-selected="true"] .n{background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff}
+.pasotxt{margin:1.1rem 0 0;padding:1rem 1.2rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.cta{background:linear-gradient(135deg,var(--hero-b),var(--hero-a));color:var(--on-hero);text-align:center;border:0}
+.cta>h2{color:var(--on-hero);justify-content:center;border-bottom-color:rgba(255,255,255,.25)}
+.cta>h2 .i{color:var(--on-hero)}
+.cta>h2::after{left:50%;transform:translateX(-50%);background:var(--on-hero)}
+.cta p{font-size:1.15rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1.2rem}
+.step{text-align:center}
+.step .n{width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;margin:0 auto .6rem;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;font:700 1.2rem var(--f-display)}
+.step h3{margin:0 0 .2rem;font-size:1.05rem;color:var(--heading)}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* Formularios */
+.field{display:grid;gap:.3rem;min-width:0;margin-bottom:1rem}
+.field label,.legend{font-weight:700;font-size:.95rem}
+.field input,.field select,.field textarea{width:100%;padding:.75rem .9rem;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red-text);box-shadow:0 0 0 3px rgba(176,0,0,.15)}
+.field textarea{resize:vertical;min-height:7rem}
+.hint{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 1.2rem}
+fieldset{border:0;margin:0 0 1rem;padding:0;min-width:0}
+.chk{position:relative;display:inline-block}
+.chk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chk span{display:inline-flex;align-items:center;padding:.45rem .9rem;border:2px solid var(--line);border-radius:99px;background:var(--surface);font:600 .88rem var(--f-display)}
+.chk input:checked+span{background:var(--red-soft);border-color:var(--red-text);color:var(--red-text)}
+.chk input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.chkrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.35rem}
+.result{margin-top:1.3rem;padding:1.1rem;border:2px dashed var(--line);border-radius:12px;background:var(--surface-2)}
+.result h3{margin:0 0 .6rem;font-size:1.05rem;color:var(--heading)}
+.result textarea{width:100%;min-height:9rem;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:.88rem/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.result .row{margin:.8rem 0}
+.note{margin:0;color:var(--muted);font-size:.9rem}
+.err{margin:1rem 0 0;padding:.7rem 1rem;border-radius:8px;background:var(--red-soft);color:var(--red-text);font-weight:600}
+.preview{padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.preview h3{margin:0 0 .7rem;font-size:1.05rem;color:var(--heading)}
+.preview dl{margin:0;display:grid;gap:.55rem}
+.preview dt{font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--red-text)}
+.preview dd{margin:0;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line);padding:.9rem 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font:700 1rem var(--f-display);color:var(--heading);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--red-text)}
+details[open] summary::after{content:"\2212"}
+details p{margin:.6rem 0 0;color:var(--muted)}
+
+/* Pie */
+footer{background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:var(--on-hero);border-top:5px solid var(--gold);padding-block:3rem 1.6rem}
+.fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2rem}
+.fgrid2>*{min-width:0}
+.flogo{margin-bottom:.8rem}
+footer h3{margin:0 0 .8rem;color:var(--gold);font-size:1.05rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+footer a{color:rgba(255,255,255,.85);text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer li{overflow-wrap:anywhere}
+.copy{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.2);text-align:center;font-size:.92rem;opacity:.85}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .view,.pill.on .dot{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-bar" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></symbol>
+<symbol id="i-line" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM9 15h6v6H9zM9 6h6M12 9v6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.7-4 3-9 3s-9-1.3-9-3M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/></symbol>
+<symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.5 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.5 6-7"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
+</defs></svg>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 id="heroTitle">R&amp;M Business Partners</h1>
+    <p id="heroLead">Consultoría en sistemas de gestión ISO</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Secciones del sitio">
+  <div class="wrap">
+    <div class="brand"><span class="logo">R&amp;M</span><span class="brandtxt"><span>Business Partners</span><span>E.I.R.L.</span></span></div>
+    <div class="tabs">
+      <a class="tab active" href="#inicio" data-go="inicio"><svg class="i"><use href="#i-home"/></svg>Inicio</a>
+      <a class="tab" href="#nosotros" data-go="nosotros"><svg class="i"><use href="#i-users"/></svg>Nosotros</a>
+      <a class="tab" href="#servicios" data-go="servicios"><svg class="i"><use href="#i-sliders"/></svg>Servicios</a>
+      <a class="tab" href="#datos-empresa" data-go="datos-empresa"><svg class="i"><use href="#i-building"/></svg>Datos Empresa</a>
+      <a class="tab" href="#contacto" data-go="contacto"><svg class="i"><use href="#i-mail"/></svg>Contacto</a>
+    </div>
+    <button class="theme" id="themeBtn" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="i"><use href="#i-contrast"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ========== INICIO ========== -->
+<div class="view" id="v-inicio">
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-target"/></svg>¿Quiénes somos?</h2>
+    <p class="kicker">Un aliado estratégico para el crecimiento sostenible de tu organización</p>
+    <p class="lead">Hacemos crecer tu negocio optimizando procesos, automatizando tareas y fortaleciendo el cumplimiento normativo. Combinamos experiencia, visión estratégica, tecnología y buenas prácticas nacionales e internacionales, protegiendo la confidencialidad de tu información.</p>
+    <div class="grid g4" style="margin-top:1.4rem">
+      <div class="stat"><b data-count="10" data-prefix="+">+10</b><span>años de experiencia en sistemas de gestión ISO</span></div>
+      <div class="stat"><b>Varias</b><span>normas ISO que implementamos</span></div>
+      <div class="stat"><b>Varias</b><span>Normas Técnicas Peruanas que implementamos</span></div>
+      <div class="stat"><b>A1</b><span>Staff con experiencia certificada · auditores líderes IRCA</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-star"/></svg>Ofrecemos</h2>
+    <div class="grid g3">
+      <a class="card" href="#servicios" data-filter="iso"><span class="ico"><svg class="i"><use href="#i-award"/></svg></span><h3>Diagnóstico e implementación ISO</h3><p>Diagnóstico de brechas, implementación y mantenimiento de sistemas de gestión basados en ISO (9001, 27001, 37001, 45001, entre otras que se ajusten a la necesidad del negocio).</p></a>
+      <a class="card" href="#servicios" data-filter="auditoria"><span class="ico"><svg class="i"><use href="#i-search"/></svg></span><h3>Auditorías y certificación</h3><p>Auditorías, asesoría en la gestión de hallazgos y acompañamiento hacia la certificación.</p></a>
+      <a class="card" href="#servicios" data-filter="ntp"><span class="ico"><svg class="i"><use href="#i-flow"/></svg></span><h3>Normas Técnicas Peruanas</h3><p>Gestión por procesos, gestión de reclamos, atención al usuario, entre otras.</p></a>
+      <a class="card" href="#servicios" data-filter="capacitacion"><span class="ico"><svg class="i"><use href="#i-grad"/></svg></span><h3>Capacitación a medida</h3><p>Capacitación a medida para tu equipo.</p></a>
+      <a class="card" href="#servicios" data-filter="digital"><span class="ico"><svg class="i"><use href="#i-cpu"/></svg></span><h3>Digitalización y automatización</h3><p>Digitalización y automatización de tu sistema de gestión.</p></a>
+      <a class="card" href="#servicios" data-filter="otros"><span class="ico"><svg class="i"><use href="#i-file"/></svg></span><h3>Otras normas técnicas</h3><p>Implementación y mantenimiento de otras normas técnicas nacionales e internacionales, según las necesidades de tu organización.</p></a>
+    </div>
+    <p style="margin:1.3rem 0 0"><a class="btn ghost" href="#servicios" data-filter="todos">Ver todos los servicios</a></p>
+  </section>
+
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-phone"/></svg>Contacto rápido</h2>
+    <p><span class="pill" data-status><span class="dot"></span><span class="t">Horario: lunes a viernes 8:00-18:00, sábados 9:00-13:00</span></span></p>
+    <div class="val" style="margin-bottom:.4rem"><svg class="i"><use href="#i-phone"/></svg><strong data-phone>+51 960 669 730</strong><button class="mini" type="button" data-copy="phone"><span class="lbl">Copiar</span></button></div>
+    <div class="val" style="margin-bottom:.4rem"><svg class="i"><use href="#i-mail"/></svg><strong data-email>rmbp.consultancy@gmail.com</strong><button class="mini" type="button" data-copy="email"><span class="lbl">Copiar</span></button></div>
+    <div class="val"><svg class="i"><use href="#i-globe"/></svg><a class="wrapany" data-web target="_blank" rel="noopener" href="https://rmbp-consultancy.github.io/RM-Business-Partners">rmbp-consultancy.github.io/RM-Business-Partners</a></div>
+    <div class="row" style="margin-top:1.4rem">
+      <a class="btn" href="#contacto"><svg class="i"><use href="#i-send"/></svg>Ir a Contacto</a>
+      <a class="btn ghost" href="#datos-empresa"><svg class="i"><use href="#i-building"/></svg>Registrar Empresa</a>
+    </div>
+  </section>
+
+  <section class="panel cta">
+    <h2><svg class="i"><use href="#i-heart"/></svg>Construimos confianza. Impulsamos tu crecimiento.</h2>
+    <p>Conversemos sobre el crecimiento de tu organización.</p>
+    <a class="btn gold" href="#contacto"><svg class="i"><use href="#i-chat"/></svg>Conversemos</a>
+  </section>
+</div>
+
+<!-- ========== NOSOTROS ========== -->
+<div class="view" id="v-nosotros" hidden>
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-target"/></svg>¿Quiénes somos?</h2>
+    <p class="kicker">Un aliado estratégico para el crecimiento sostenible de tu organización</p>
+    <p class="lead">Hacemos crecer tu negocio optimizando procesos, automatizando tareas y fortaleciendo el cumplimiento normativo. Combinamos experiencia, visión estratégica, tecnología y buenas prácticas nacionales e internacionales, protegiendo la confidencialidad de tu información.</p>
+  </section>
+
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-users"/></svg>Nuestro equipo</h2>
+    <div class="team">
+      <div class="block">
+        <b>+10</b>
+        <p>Años de experiencia en implementación y auditorías de sistemas de gestión ISO 9001, 27001, 37001, 45001, 14001, entre otras normas.</p>
+      </div>
+      <div class="block">
+        <b>STAFF A1</b>
+        <p>Profesionales en Derecho, Administración, Ingeniería Ambiental, Sistemas, Industrial, entre otras disciplinas, con conocimiento y experiencia certificada en la implementación y mantenimiento de Sistemas de Gestión ISO.</p>
+        <span class="badge">Auditores líderes IRCA</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-building"/></svg>Experiencia en diversos sectores</h2>
+    <p class="muted">Contamos con especialistas y experiencia en diferentes industrias y sectores, entre ellos:</p>
+    <div class="grid g3">
+      <div class="card lift"><h3>Minería</h3><p>Gestión de riesgos críticos con ISO 45001 (seguridad), ISO 14001 y normas técnicas como IPERC, PETAR, PETS y ATS.</p></div>
+      <div class="card lift"><h3>Energía y Electricidad</h3><p>Seguridad eléctrica y continuidad operativa con ISO 45001 y protocolos de bloqueo y etiquetado (LOTO).</p></div>
+      <div class="card lift"><h3>Construcción</h3><p>Seguridad en obra y gestión de proyectos con ISO 45001 y ISO 19650.</p></div>
+      <div class="card lift"><h3>Manufactura e Industria</h3><p>Productividad y seguridad ocupacional con ISO 9001, ISO 14001 y normas de higiene ocupacional.</p></div>
+      <div class="card lift"><h3>Sector Público</h3><p>Eficiencia y transparencia institucional con ISO 9001, ISO 37001, ISO 27001, ISO 14001, entre otros.</p></div>
+      <div class="card lift"><h3>Servicios</h3><p>Cumplimiento normativo y seguridad institucional con ISO 9001, ISO 37001, ISO 27001, entre otros alineados al core del negocio.</p></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========== SERVICIOS ========== -->
+<div class="view" id="v-servicios" hidden>
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-sliders"/></svg>Todos los servicios</h2>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar servicios por línea"></div>
+    <p class="count" id="svcCount" aria-live="polite"></p>
+    <div class="grid g3" id="svcGrid"></div>
+  </section>
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-clock"/></svg>Proceso de trabajo</h2>
+    <div class="pasos" id="pasos" role="tablist" aria-label="Etapas del proceso de trabajo"></div>
+    <p class="pasotxt" id="pasoTxt" aria-live="polite"></p>
+  </section>
+  <section class="panel cta">
+    <h2><svg class="i"><use href="#i-send"/></svg>Conversemos sobre el crecimiento de tu organización</h2>
+    <p>Contáctenos hoy mismo y reciba una consultoría inicial sin costo.</p>
+    <a class="btn gold" href="#contacto"><svg class="i"><use href="#i-clock"/></svg>Agenda una reunión</a>
+  </section>
+</div>
+
+<!-- ========== DATOS EMPRESA ========== -->
+<div class="view" id="v-datos-empresa" hidden>
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-file"/></svg>Registro de empresa</h2>
+    <p class="muted">Complete los datos que desee compartir con nosotros. Ningún campo es obligatorio. Reciba un diagnóstico personalizado sin costo.</p>
+    <div class="split">
+      <form id="f_empresa" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="e_razon">Razón social</label><input id="e_razon" type="text" autocomplete="organization" placeholder="Ej: Consultora Andina SAC"></div>
+          <div class="field"><label for="e_ruc">RUC</label><input id="e_ruc" type="text" inputmode="numeric" maxlength="11" placeholder="Ej: 20123456789"><span class="hint" id="rucHint"></span></div>
+          <div class="field"><label for="e_sector">Sector</label>
+            <select id="e_sector">
+              <option value="">Seleccione (opcional)</option>
+              <option>Minería</option>
+              <option>Energía y Electricidad</option>
+              <option>Construcción</option>
+              <option>Manufactura e Industria</option>
+              <option>Sector Público</option>
+              <option>Servicios</option>
+              <option>Otro</option>
+            </select></div>
+          <div class="field"><label for="e_contacto">Persona de contacto</label><input id="e_contacto" type="text" autocomplete="name"></div>
+          <div class="field"><label for="e_email">Correo electrónico</label><input id="e_email" type="email" autocomplete="email" placeholder="contacto@empresa.com"></div>
+          <div class="field"><label for="e_tel">Teléfono</label><input id="e_tel" type="tel" data-telin autocomplete="tel" placeholder="+51 999 999 999"></div>
+        </div>
+        <div class="field"><label for="e_interes">Servicio de interés</label>
+          <select id="e_interes">
+            <option value="">Seleccione (opcional)</option>
+            <option>Diagnóstico de brechas</option>
+            <option>Implementación ISO 9001</option>
+            <option>Implementación ISO 27001</option>
+            <option>Implementación ISO 37001</option>
+            <option>Implementación ISO 45001</option>
+            <option>Implementación ISO 14001</option>
+            <option>Implementación ISO 22000</option>
+            <option>Normas Técnicas Peruanas</option>
+            <option>Auditoría y acompañamiento a la certificación</option>
+            <option>Capacitación a medida</option>
+            <option>Digitalización y automatización</option>
+            <option>Otras normas técnicas</option>
+            <option>Múltiples servicios</option>
+          </select></div>
+        <fieldset>
+          <span class="legend">Certificaciones actuales</span>
+          <div class="chkrow">
+            <label class="chk"><input type="checkbox" name="cert" value="ISO 9001"><span>ISO 9001</span></label>
+            <label class="chk"><input type="checkbox" name="cert" value="ISO 14001"><span>ISO 14001</span></label>
+            <label class="chk"><input type="checkbox" name="cert" value="ISO 27001"><span>ISO 27001</span></label>
+            <label class="chk"><input type="checkbox" name="cert" value="ISO 37001"><span>ISO 37001</span></label>
+            <label class="chk"><input type="checkbox" name="cert" value="ISO 45001"><span>ISO 45001</span></label>
+            <label class="chk"><input type="checkbox" name="cert" value="ISO 22000"><span>ISO 22000</span></label>
+            <label class="chk"><input type="checkbox" name="cert" value="Ninguna"><span>Ninguna</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="e_desc">Descripción de necesidades</label><textarea id="e_desc" placeholder="Cuéntenos qué quiere mejorar en su organización"></textarea></div>
+        <div class="row">
+          <button class="btn" type="submit"><svg class="i"><use href="#i-send"/></svg>Preparar registro</button>
+          <button class="btn ghost" type="reset">Limpiar</button>
+        </div>
+        <p class="err" role="status" hidden></p>
+        <div class="result" hidden>
+          <h3>Registro listo para enviar</h3>
+          <textarea readonly aria-label="Texto del registro"></textarea>
+          <div class="row">
+            <a class="btn wa" data-send="wa" target="_blank" rel="noopener" href="#"><svg class="i"><use href="#i-chat"/></svg>Enviar por WhatsApp</a>
+            <a class="btn" data-send="mail" href="#"><svg class="i"><use href="#i-mail"/></svg>Abrir en mi correo</a>
+            <button class="btn ghost" type="button" data-copy="msg"><svg class="i"><use href="#i-copy"/></svg><span class="lbl">Copiar texto</span></button>
+          </div>
+          <p class="note">Esta página no envía el registro por sí sola. Elija un canal: se dirige a <strong data-email>rmbp.consultancy@gmail.com</strong> y al WhatsApp <strong data-phone>+51 960 669 730</strong>.</p>
+        </div>
+      </form>
+      <aside class="preview" aria-live="polite">
+        <h3>Resumen del registro</h3>
+        <div id="e_prev"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-star"/></svg>Beneficios de registrar su empresa</h2>
+    <div class="grid g4">
+      <div class="card lift"><span class="ico"><svg class="i"><use href="#i-file"/></svg></span><h3>Diagnóstico Preliminar</h3><p>Reciba un análisis inicial gratuito de la situación actual de su empresa en base a la información proporcionada.</p></div>
+      <div class="card lift"><span class="ico"><svg class="i"><use href="#i-bar"/></svg></span><h3>Propuesta Personalizada</h3><p>Diseñamos una hoja de ruta específica para alcanzar sus objetivos organizacionales.</p></div>
+      <div class="card lift"><span class="ico"><svg class="i"><use href="#i-clock"/></svg></span><h3>Ahorro de Tiempo</h3><p>Evite largas reuniones iniciales; nuestro equipo analizará su caso antes de la primera reunión.</p></div>
+      <div class="card lift"><span class="ico"><svg class="i"><use href="#i-award"/></svg></span><h3>Beneficios Exclusivos</h3><p>Acceda a descuentos especiales y contenido exclusivo para empresas registradas.</p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-tasks"/></svg>Proceso de evaluación</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Registro</h3><p>Complete el formulario con los datos de su empresa</p></div>
+      <div class="step"><div class="n">2</div><h3>Análisis</h3><p>Nuestro equipo evalúa su información en 24-48 horas</p></div>
+      <div class="step"><div class="n">3</div><h3>Contacto</h3><p>Nos comunicamos para coordinar una reunión virtual</p></div>
+      <div class="step"><div class="n">4</div><h3>Diagnóstico</h3><p>Presentamos un diagnóstico preliminar sin compromiso</p></div>
+      <div class="step"><div class="n">5</div><h3>Propuesta</h3><p>Recibe una propuesta personalizada de mejora</p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-chat"/></svg>¿Necesita ayuda?</h2>
+    <p>Nuestro equipo está listo para asistirle en el registro o resolver cualquier duda.</p>
+    <div class="row">
+      <a class="btn ghost" href="#contacto"><svg class="i"><use href="#i-mail"/></svg>Ir a Contacto</a>
+      <a class="btn wa" data-wa target="_blank" rel="noopener" href="https://wa.me/51960669730"><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a>
+    </div>
+  </section>
+</div>
+
+<!-- ========== CONTACTO ========== -->
+<div class="view" id="v-contacto" hidden>
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-mail"/></svg>Contáctenos</h2>
+    <p class="muted">Conversemos sobre el crecimiento de tu organización. Respondemos en menos de 24 horas.</p>
+    <div class="split">
+      <div>
+        <div class="info"><span class="ico"><svg class="i"><use href="#i-phone"/></svg></span><div>
+          <h3>Teléfono</h3>
+          <p class="val"><span>WhatsApp:</span><strong data-phone>+51 960 669 730</strong><button class="mini" type="button" data-copy="phone"><span class="lbl">Copiar</span></button></p>
+          <p><a data-wa target="_blank" rel="noopener" href="https://wa.me/51960669730">Escribir por WhatsApp</a></p>
+        </div></div>
+        <div class="info"><span class="ico"><svg class="i"><use href="#i-mail"/></svg></span><div>
+          <h3>Correo electrónico</h3>
+          <p class="val"><span>Información general:</span><strong data-email>rmbp.consultancy@gmail.com</strong><button class="mini" type="button" data-copy="email"><span class="lbl">Copiar</span></button></p>
+          <p><a data-mailto href="mailto:rmbp.consultancy@gmail.com">Abrir en mi correo</a></p>
+        </div></div>
+        <div class="info"><span class="ico"><svg class="i"><use href="#i-globe"/></svg></span><div>
+          <h3>Sitio web</h3>
+          <p><a class="wrapany" data-web target="_blank" rel="noopener" href="https://rmbp-consultancy.github.io/RM-Business-Partners">rmbp-consultancy.github.io/RM-Business-Partners</a></p>
+        </div></div>
+        <div class="info"><span class="ico"><svg class="i"><use href="#i-clock"/></svg></span><div>
+          <h3>Horario de atención</h3>
+          <p><span class="pill" data-status><span class="dot"></span><span class="t">Consultando horario</span></span></p>
+          <p class="muted" style="margin:0">Lunes a Viernes: 8:00 AM - 6:00 PM<br>Sábados: 9:00 AM - 1:00 PM<br>Domingos: Cerrado<br>Hora de Lima.</p>
+        </div></div>
+      </div>
+
+      <form id="f_contacto" novalidate>
+        <h3 style="margin:0 0 1rem;color:var(--heading)">Envíenos un mensaje</h3>
+        <div class="field"><label for="c_nombre">Nombre completo</label><input id="c_nombre" type="text" autocomplete="name" placeholder="Nombre y apellidos"></div>
+        <div class="fgrid">
+          <div class="field"><label for="c_email">Correo electrónico</label><input id="c_email" type="email" autocomplete="email" placeholder="ejemplo@empresa.com"></div>
+          <div class="field"><label for="c_tel">Teléfono / WhatsApp</label><input id="c_tel" type="tel" data-telin autocomplete="tel" placeholder="+51 999 999 999"></div>
+        </div>
+        <div class="fgrid">
+          <div class="field"><label for="c_empresa">Empresa</label><input id="c_empresa" type="text" autocomplete="organization" placeholder="Nombre de su empresa"></div>
+          <div class="field"><label for="c_interes">Servicio de interés</label><select id="c_interes"></select></div>
+        </div>
+        <div class="field"><label for="c_mensaje">Mensaje</label><textarea id="c_mensaje" placeholder="Describa cómo podemos ayudarle, su consulta o proyecto"></textarea></div>
+        <div class="row">
+          <button class="btn" type="submit"><svg class="i"><use href="#i-send"/></svg>Preparar mensaje</button>
+          <button class="btn ghost" type="reset">Limpiar</button>
+        </div>
+        <p class="err" role="status" hidden></p>
+        <div class="result" hidden>
+          <h3>Mensaje listo para enviar</h3>
+          <textarea readonly aria-label="Texto del mensaje"></textarea>
+          <div class="row">
+            <a class="btn wa" data-send="wa" target="_blank" rel="noopener" href="#"><svg class="i"><use href="#i-chat"/></svg>Enviar por WhatsApp</a>
+            <a class="btn" data-send="mail" href="#"><svg class="i"><use href="#i-mail"/></svg>Abrir en mi correo</a>
+            <button class="btn ghost" type="button" data-copy="msg"><svg class="i"><use href="#i-copy"/></svg><span class="lbl">Copiar texto</span></button>
+          </div>
+          <p class="note">Esta página no envía el mensaje por sí sola. Elija un canal: se dirige a <strong data-email>rmbp.consultancy@gmail.com</strong> y al WhatsApp <strong data-phone>+51 960 669 730</strong>.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-clock"/></svg>Horarios de atención</h2>
+    <div class="grid g3">
+      <div class="hcard" data-days="1,2,3,4,5"><svg class="i"><use href="#i-clock"/></svg><h3>Lunes - Viernes</h3><p>8:00 AM - 6:00 PM</p><p>Atención presencial y virtual</p></div>
+      <div class="hcard" data-days="6"><svg class="i"><use href="#i-clock"/></svg><h3>Sábados</h3><p>9:00 AM - 1:00 PM</p><p>Solo atención virtual</p></div>
+      <div class="hcard" data-days="0"><svg class="i"><use href="#i-clock"/></svg><h3>Domingos</h3><p>Cerrado</p><p>Escríbanos y le respondemos el lunes</p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><svg class="i"><use href="#i-chat"/></svg>Preguntas frecuentes</h2>
+    <details><summary>¿Qué normas implementan?</summary><p>ISO 9001, 27001, 37001, 45001, 14001 y 22000, además de Normas Técnicas Peruanas y otras normas técnicas nacionales e internacionales, según las necesidades de su organización.</p></details>
+    <details><summary>¿En cuánto tiempo responden?</summary><p>Respondemos en menos de 24 horas.</p></details>
+    <details><summary>¿La consultoría inicial tiene costo?</summary><p>No. La consultoría inicial es sin costo.</p></details>
+    <details><summary>¿Atienden de forma presencial?</summary><p>De lunes a viernes atendemos de forma presencial y virtual. Los sábados la atención es solo virtual.</p></details>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid2">
+      <div><div class="flogo"><span class="logo inv">R&amp;M</span></div><p><strong>Business Partners E.I.R.L.</strong><br>Consultoría en sistemas de gestión ISO.<br>Construimos confianza. Impulsamos tu crecimiento.</p></div>
+      <div><h3>Enlaces rápidos</h3><ul>
+        <li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#datos-empresa">Datos Empresa</a></li><li><a href="#contacto">Contacto</a></li>
+      </ul></div>
+      <div><h3>Contacto</h3><ul>
+        <li><svg class="i"><use href="#i-phone"/></svg> <span data-phone>+51 960 669 730</span></li>
+        <li><svg class="i"><use href="#i-mail"/></svg> <span data-email>rmbp.consultancy@gmail.com</span></li>
+        <li><svg class="i"><use href="#i-globe"/></svg> <a data-web target="_blank" rel="noopener" href="https://rmbp-consultancy.github.io/RM-Business-Partners">rmbp-consultancy.github.io/RM-Business-Partners</a></li>
+        <li><svg class="i"><use href="#i-clock"/></svg> Lunes a Viernes de 8:00 a 18:00</li>
+      </ul></div>
+    </div>
+    <p class="copy">&copy; <span data-year>2026</span> R&amp;M Business Partners E.I.R.L. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* Datos de contacto: se cambian aquí y se actualizan en toda la página. */
+var CONFIG={
+  email:'rmbp.consultancy@gmail.com',
+  telefono:'+51 960 669 730',
+  wa:'51960669730',
+  web:'rmbp-consultancy.github.io/RM-Business-Partners',
+  horario:[null,[8,18],[8,18],[8,18],[8,18],[8,18],[9,13]] /* 0 = domingo */
+};
+
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- Datos de contacto en toda la página ---- */
+function applyConfig(){
+  $$('[data-email]').forEach(function(e){e.textContent=CONFIG.email});
+  $$('[data-phone]').forEach(function(e){e.textContent=CONFIG.telefono});
+  $$('[data-mailto]').forEach(function(a){a.href='mailto:'+CONFIG.email});
+  $$('a[data-wa]').forEach(function(a){a.href='https://wa.me/'+CONFIG.wa});
+  $$('a[data-web]').forEach(function(a){a.href='https://'+CONFIG.web;a.textContent=CONFIG.web});
+  $$('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
+}
+
+/* ---- Estado de atención (hora de Lima, UTC-5) ---- */
+var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function lima(){var d=new Date(Date.now()-5*3600*1000);return{day:d.getUTCDay(),min:d.getUTCHours()*60+d.getUTCMinutes()}}
+function estado(){
+  var n=lima(),s=CONFIG.horario[n.day];
+  if(s&&n.min>=s[0]*60&&n.min<s[1]*60) return{open:true,text:'Atendiendo ahora · hasta las '+s[1]+':00'};
+  for(var k=0;k<=7;k++){
+    var dd=(n.day+k)%7,sc=CONFIG.horario[dd];
+    if(!sc) continue;
+    if(k===0&&n.min>=sc[0]*60) continue;
+    var cuando=k===0?'hoy':k===1?'mañana':'el '+DIAS[dd];
+    return{open:false,text:'Fuera de horario · abrimos '+cuando+' a las '+sc[0]+':00'};
+  }
+  return{open:false,text:'Fuera de horario'};
+}
+function updateStatus(){
+  var st=estado(),n=lima();
+  $$('[data-status]').forEach(function(el){el.classList.toggle('on',st.open);$('.t',el).textContent=st.text});
+  $$('[data-days]').forEach(function(el){el.classList.toggle('today',el.dataset.days.split(',').indexOf(String(n.day))>-1)});
+}
+
+/* ---- Servicios (una sola lista alimenta tarjetas, filtros y el selector del formulario) ---- */
+var CATS={
+  iso:'Sistemas de gestión ISO',
+  ntp:'Normas Técnicas Peruanas',
+  auditoria:'Diagnóstico y auditorías',
+  capacitacion:'Capacitación',
+  digital:'Digitalización y automatización',
+  otros:'Otras normas'
+};
+var SERV=[
+ {c:'iso',i:'award',t:'ISO 9001 · Gestión de la Calidad',o:'Estandariza procesos y eleva la satisfacción del cliente.',p:'Mejora la eficiencia operativa y fortalece tu reputación comercial.'},
+ {c:'iso',i:'tasks',t:'ISO 37001 · Antisoborno',o:'Previene y detecta riesgos de corrupción y soborno.',p:'Genera confianza ante inversionistas, socios y entidades públicas.'},
+ {c:'iso',i:'shield',t:'ISO 27001 · Seguridad de la Información',o:'Protege los datos y activos digitales clave.',p:'Reduce riesgos operativos y refuerza la confianza de tus clientes.'},
+ {c:'iso',i:'pulse',t:'ISO 45001 · Seguridad y Salud en el Trabajo',o:'Previene accidentes y enfermedades laborales.',p:'Reduce costos por incidentes y mejora el clima laboral.'},
+ {c:'iso',i:'leaf',t:'ISO 14001 · Gestión Ambiental',o:'Minimiza el impacto ambiental de las operaciones.',p:'Fortalece tu imagen corporativa y el cumplimiento regulatorio.'},
+ {c:'iso',i:'heart',t:'ISO 22000 · Inocuidad alimentaria',o:'Garantizar la inocuidad de los alimentos en toda la cadena alimentaria.',p:'Previene la contaminación, fortalece el cumplimiento sanitario y genera confianza y valor para clientes y consumidores.'},
+ {c:'ntp',i:'users',t:'Atención al Usuario',d:'Mejora experiencia y reputación.',f:[]},
+ {c:'ntp',i:'chat',t:'Gestión de Reclamos',d:'Convierte reclamos en oportunidades de mejora.',f:[]},
+ {c:'ntp',i:'bulb',t:'Gestión del Conocimiento',d:'Retiene el know-how y acelera decisiones.',f:[]},
+ {c:'ntp',i:'flow',t:'Gestión por Procesos',d:'Optimiza recursos y aumenta la productividad.',f:[]},
+ {c:'ntp',i:'shield',t:'Calidad Regulatoria',d:'Asegura cumplimiento y reduce riesgos legales.',f:[]},
+ {c:'ntp',i:'star',t:'Gestión de la Calidad de Servicios',d:'Mejora la calidad de los servicios y la experiencia ciudadana.',f:[]},
+ {c:'auditoria',i:'search',t:'Diagnóstico de brechas',d:'Identificamos las brechas de su organización frente a la norma ISO que necesita, según las necesidades del negocio.',f:['ISO 9001, 27001, 37001, 45001 y otras']},
+ {c:'auditoria',i:'file',t:'Auditorías y acompañamiento a la certificación',d:'Revisamos su sistema de gestión y le acompañamos hasta la certificación.',f:['Auditorías','Asesoría en la gestión de hallazgos','Acompañamiento hacia la certificación']},
+ {c:'capacitacion',i:'grad',t:'Capacitación a medida',d:'Capacitación a medida para tu equipo.',f:['Herramientas de mejora continua','Lean manufacturing','BPM','Ofimática','Power BI','Interpretación de normas ISO']},
+ {c:'digital',i:'cpu',t:'Digitalización y automatización',d:'Digitalización y automatización de tu sistema de gestión.',f:['Automatización de tareas']},
+ {c:'otros',i:'building',t:'Otras normas técnicas',d:'Implementación y mantenimiento de otras normas técnicas nacionales e internacionales, según las necesidades de tu organización.',f:[]}
+];
+function ico(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>'}
+function cardServicio(s){
+  var cuerpo=s.o
+    ?'<p><strong>Objetivo:</strong> '+s.o+'</p><p class="impact"><strong>Impacto:</strong> '+s.p+'</p>'
+    :'<p>'+s.d+'</p>';
+  var feat=(s.f&&s.f.length)?'<ul class="feat">'+s.f.map(function(x){return '<li>'+ico('check')+x+'</li>'}).join('')+'</ul>':'';
+  return '<article class="card" data-cat="'+s.c+'"><span class="ico">'+ico(s.i)+'</span><p class="cat">'+CATS[s.c]+'</p><h3>'+s.t+'</h3>'+cuerpo+feat+'<a class="btn sm" href="#contacto" data-service="'+s.t+'">Solicitar información</a></article>';
+}
+function renderServicios(){
+  $('#svcGrid').innerHTML=SERV.map(cardServicio).join('');
+  $('#chips').innerHTML=['todos'].concat(Object.keys(CATS)).map(function(k){
+    return '<button type="button" class="chipb" data-f="'+k+'" aria-pressed="'+(k==='todos')+'">'+(k==='todos'?'Todos':CATS[k])+'</button>';
+  }).join('');
+  $('#c_interes').innerHTML='<option value="">Seleccione un servicio (opcional)</option>'+Object.keys(CATS).map(function(k){
+    return '<optgroup label="'+CATS[k]+'">'+SERV.filter(function(s){return s.c===k}).map(function(s){return '<option>'+s.t+'</option>'}).join('')+'</optgroup>';
+  }).join('')+'<option>Otro</option>';
+  setFilter('todos');
+}
+function setFilter(k){
+  var n=0;
+  $$('.chipb').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===k))});
+  $$('#svcGrid .card').forEach(function(c){var h=k!=='todos'&&c.dataset.cat!==k;c.hidden=h;if(!h)n++});
+  $('#svcCount').textContent='Mostrando '+n+' de '+SERV.length+' servicios';
+}
+
+/* ---- Proceso de trabajo ---- */
+var PASOS=[
+ ['Diagnóstico de brechas','Identificamos las brechas de su organización frente a la norma que necesita.'],
+ ['Implementación','Implementamos el sistema de gestión basado en ISO junto a su equipo.'],
+ ['Auditoría y hallazgos','Auditamos el sistema y le asesoramos en la gestión de los hallazgos.'],
+ ['Certificación','Le acompañamos hacia la certificación y el mantenimiento del sistema.']
+];
+function setPaso(k){
+  $$('.paso').forEach(function(b,i){b.setAttribute('aria-selected',String(i===k));b.classList.toggle('done',i<k)});
+  $('#pasoTxt').innerHTML='<strong>'+(k+1)+'. '+PASOS[k][0]+'.</strong> '+PASOS[k][1];
+}
+function renderPasos(){
+  $('#pasos').innerHTML=PASOS.map(function(p,k){return '<button type="button" role="tab" class="paso" data-k="'+k+'"><span class="n">'+(k+1)+'</span>'+p[0]+'</button>'}).join('');
+  setPaso(0);
+}
+
+/* ---- Navegación por vistas (hash) ---- */
+var VIEWS=['inicio','nosotros','servicios','datos-empresa','contacto'];
+var HERO={
+  'inicio':['R&M Business Partners','Consultoría en sistemas de gestión ISO'],
+  'nosotros':['Nosotros','Un aliado estratégico para el crecimiento sostenible de tu organización'],
+  'servicios':['Nuestros Servicios','Implementación, auditoría y capacitación en sistemas de gestión ISO'],
+  'datos-empresa':['Datos de la Empresa','Registre su empresa y reciba un diagnóstico personalizado sin costo'],
+  'contacto':['Contacto','Conversemos sobre el crecimiento de tu organización']
+};
+function current(){var h=location.hash.slice(1);return VIEWS.indexOf(h)>-1?h:'inicio'}
+function counters(){
+  $$('[data-count]').forEach(function(el){
+    var end=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+    cancelAnimationFrame(el._r);
+    if(reduce){el.textContent=pre+end+suf;return}
+    var t0=performance.now(),dur=900;
+    var step=function(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(end*e)+suf;if(p<1)el._r=requestAnimationFrame(step)};
+    el._r=requestAnimationFrame(step);
+  });
+}
+function show(first){
+  var v=current();
+  VIEWS.forEach(function(n){$('#v-'+n).hidden=(n!==v)});
+  $$('.tab').forEach(function(t){
+    var on=t.dataset.go===v;
+    t.classList.toggle('active',on);
+    if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
+  });
+  $('#heroTitle').textContent=HERO[v][0];
+  $('#heroLead').textContent=HERO[v][1];
+  if(!first)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  if(v==='inicio')counters();
+}
+window.addEventListener('hashchange',function(){show(false)});
+
+/* ---- Copiar al portapapeles ---- */
+function copy(text,btn){
+  var lbl=$('.lbl',btn);
+  var done=function(m){
+    if(!lbl)return;
+    if(!lbl.dataset.o)lbl.dataset.o=lbl.textContent;
+    lbl.textContent=m;clearTimeout(btn._t);
+    btn._t=setTimeout(function(){lbl.textContent=lbl.dataset.o},1800);
+  };
+  var fb=function(){
+    var r=btn.closest('.result'),t=r&&$('textarea',r);
+    if(t){t.focus();t.select()}
+    done('Seleccione y copie');
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done('Copiado')},fb)}else fb();
+}
+
+/* ---- Formularios: preparan el mensaje, no lo envían ---- */
+function val(id){return $('#'+id).value.trim()}
+function empresaPairs(){
+  var certs=$$('#f_empresa input[name="cert"]:checked').map(function(i){return i.value}).join(', ');
+  return [['Razón social',val('e_razon')],['RUC',val('e_ruc')],['Sector',val('e_sector')],['Contacto',val('e_contacto')],['Correo',val('e_email')],['Teléfono',val('e_tel')],['Servicio de interés',val('e_interes')],['Certificaciones actuales',certs],['Necesidades',val('e_desc')]];
+}
+function contactoPairs(){
+  return [['Nombre',val('c_nombre')],['Correo',val('c_email')],['Teléfono',val('c_tel')],['Empresa',val('c_empresa')],['Servicio de interés',val('c_interes')],['Mensaje',val('c_mensaje')]];
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function renderPreview(){
+  var ps=empresaPairs().filter(function(p){return p[1]});
+  $('#e_prev').innerHTML=ps.length
+    ?'<dl>'+ps.map(function(p){return '<div><dt>'+p[0]+'</dt><dd>'+esc(p[1])+'</dd></div>'}).join('')+'</dl>'
+    :'<p class="muted" style="margin:0">Aquí verá el resumen a medida que complete los datos de su empresa.</p>';
+}
+function prepare(form,cfg,silent){
+  var ls=cfg.pairs().filter(function(p){return p[1]}).map(function(p){return p[0]+': '+p[1]});
+  var err=$('.err',form),res=$('.result',form);
+  if(!ls.length){
+    err.textContent='Complete al menos un dato para preparar el mensaje.';
+    err.hidden=false;res.hidden=true;return;
+  }
+  err.hidden=true;
+  var msg=cfg.head+'\n'+ls.join('\n');
+  $('textarea',res).value=msg;
+  $('[data-send="wa"]',res).href='https://wa.me/'+CONFIG.wa+'?text='+encodeURIComponent(msg);
+  $('[data-send="mail"]',res).href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent(cfg.subject)+'&body='+encodeURIComponent(msg);
+  var wasHidden=res.hidden;
+  res.hidden=false;
+  if(!silent&&wasHidden)res.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+}
+var CFG={
+  f_empresa:{head:'Registro de empresa desde la web de R&M Business Partners',subject:'Registro de empresa - R&M Business Partners',pairs:empresaPairs},
+  f_contacto:{head:'Consulta desde la web de R&M Business Partners',subject:'Consulta web - R&M Business Partners',pairs:contactoPairs}
+};
+Object.keys(CFG).forEach(function(id){
+  var form=$('#'+id);
+  form.addEventListener('submit',function(e){e.preventDefault();prepare(form,CFG[id],false)});
+  var sync=function(){
+    if(id==='f_empresa')renderPreview();
+    if(!$('.result',form).hidden)prepare(form,CFG[id],true);
+  };
+  form.addEventListener('input',sync);
+  form.addEventListener('change',sync);
+  form.addEventListener('reset',function(){
+    setTimeout(function(){
+      $('.err',form).hidden=true;$('.result',form).hidden=true;
+      if(id==='f_empresa'){renderPreview();$('#rucHint').textContent=''}
+    },0);
+  });
+});
+
+/* Formato amigable en RUC y teléfono (no bloquea el envío) */
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.id==='e_ruc'){
+    t.value=t.value.replace(/\D/g,'').slice(0,11);
+    var h=$('#rucHint'),n=t.value.length;
+    h.textContent=n===0?'':n===11?'RUC con 11 dígitos':'Faltan '+(11-n)+' dígitos para completar el RUC';
+  }
+  if(t.hasAttribute('data-telin'))t.value=t.value.replace(/[^0-9+\s]/g,'');
+});
+
+/* ---- Clics delegados ---- */
+document.addEventListener('click',function(e){
+  var cp=e.target.closest('[data-copy]');
+  if(cp){
+    var w=cp.dataset.copy,res=cp.closest('.result');
+    var txt=w==='email'?CONFIG.email:w==='phone'?CONFIG.telefono:(res?$('textarea',res).value:'');
+    copy(txt,cp);return;
+  }
+  var a=e.target.closest('a[data-service],a[data-filter]');
+  if(a){
+    if(a.dataset.service)$('#c_interes').value=a.dataset.service;
+    if(a.dataset.filter)setFilter(a.dataset.filter);
+  }
+  var ch=e.target.closest('.chipb');if(ch)setFilter(ch.dataset.f);
+  var ps=e.target.closest('.paso');if(ps)setPaso(+ps.dataset.k);
+});
+
+/* ---- Tema claro/oscuro ---- */
+var root=document.documentElement;
+try{var sv=localStorage.getItem('rm-theme');if(sv==='dark'||sv==='light')root.dataset.theme=sv}catch(err){}
+$('#themeBtn').addEventListener('click',function(){
+  var dark=root.dataset.theme?root.dataset.theme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var nx=dark?'light':'dark';
+  root.dataset.theme=nx;
+  try{localStorage.setItem('rm-theme',nx)}catch(err){}
+});
+
+/* ---- Arranque ---- */
+applyConfig();
+renderServicios();
+renderPasos();
+renderPreview();
+updateStatus();
+setInterval(updateStatus,60000);
+show(true);
+})();
+</script>
+</body>
+</html>
