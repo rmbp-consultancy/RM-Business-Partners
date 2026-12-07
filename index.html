@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="R&amp;M Business Partners E.I.R.L. Consultoría en sistemas de gestión ISO: implementación, auditorías, certificación, Normas Técnicas Peruanas, capacitación y digitalización.">
+<meta name="description" content="R&amp;M Business Partners E.I.R.L. Consultoría en sistemas de gestión ISO: implementación, auditorías, Normas Técnicas Peruanas, capacitación y digitalización.">
 <title>R&amp;M Consultoría</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,6 +81,12 @@ main{padding-block:.4rem 2rem}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+/* Ofrecemos: 5 tarjetas, la segunda fila queda centrada */
+.g5{grid-template-columns:repeat(6,1fr)}
+.g5>.card{grid-column:span 2}
+.g5>.card:nth-child(4){grid-column:2/4}
+.g5>.card:nth-child(5){grid-column:4/6}
+@media (max-width:860px){.g5{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.g5>.card:nth-child(n){grid-column:auto}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:2rem;align-items:start}
 @media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 
@@ -284,21 +290,18 @@ footer li{overflow-wrap:anywhere}
     <p class="lead">Hacemos crecer tu negocio optimizando procesos, automatizando tareas y fortaleciendo el cumplimiento normativo. Combinamos experiencia, visión estratégica, tecnología y buenas prácticas nacionales e internacionales, protegiendo la confidencialidad de tu información.</p>
     <div class="grid g4" style="margin-top:1.4rem">
       <div class="stat"><b data-count="10" data-prefix="+">+10</b><span>años de experiencia en sistemas de gestión ISO</span></div>
-      <div class="stat"><b>Varias</b><span>normas ISO que implementamos</span></div>
-      <div class="stat"><b>Varias</b><span>Normas Técnicas Peruanas que implementamos</span></div>
       <div class="stat"><b>A1</b><span>Staff con experiencia certificada · auditores líderes IRCA</span></div>
     </div>
   </section>
 
   <section class="panel">
     <h2><svg class="i"><use href="#i-star"/></svg>Ofrecemos</h2>
-    <div class="grid g3">
+    <div class="grid g5">
       <a class="card" href="#servicios" data-filter="iso"><span class="ico"><svg class="i"><use href="#i-award"/></svg></span><h3>Diagnóstico e implementación ISO</h3><p>Diagnóstico de brechas, implementación y mantenimiento de sistemas de gestión basados en ISO (9001, 27001, 37001, 45001, entre otras que se ajusten a la necesidad del negocio).</p></a>
-      <a class="card" href="#servicios" data-filter="auditoria"><span class="ico"><svg class="i"><use href="#i-search"/></svg></span><h3>Auditorías y certificación</h3><p>Auditorías, asesoría en la gestión de hallazgos y acompañamiento hacia la certificación.</p></a>
-      <a class="card" href="#servicios" data-filter="ntp"><span class="ico"><svg class="i"><use href="#i-flow"/></svg></span><h3>Normas Técnicas Peruanas</h3><p>Gestión por procesos, gestión de reclamos, atención al usuario, entre otras.</p></a>
+      <a class="card" href="#servicios" data-filter="auditoria"><span class="ico"><svg class="i"><use href="#i-search"/></svg></span><h3>Auditorías</h3><p>Auditorías y asesoría en la gestión de hallazgos.</p></a>
+      <a class="card" href="#servicios" data-filter="ntp"><span class="ico"><svg class="i"><use href="#i-flow"/></svg></span><h3>Implementación de Normas Técnicas Peruanas</h3><p>Gestión por procesos, gestión de reclamos, atención al usuario, entre otras.</p></a>
       <a class="card" href="#servicios" data-filter="capacitacion"><span class="ico"><svg class="i"><use href="#i-grad"/></svg></span><h3>Capacitación a medida</h3><p>Capacitación a medida para tu equipo.</p></a>
       <a class="card" href="#servicios" data-filter="digital"><span class="ico"><svg class="i"><use href="#i-cpu"/></svg></span><h3>Digitalización y automatización</h3><p>Digitalización y automatización de tu sistema de gestión.</p></a>
-      <a class="card" href="#servicios" data-filter="otros"><span class="ico"><svg class="i"><use href="#i-file"/></svg></span><h3>Otras normas técnicas</h3><p>Implementación y mantenimiento de otras normas técnicas nacionales e internacionales, según las necesidades de tu organización.</p></a>
     </div>
     <p style="margin:1.3rem 0 0"><a class="btn ghost" href="#servicios" data-filter="todos">Ver todos los servicios</a></p>
   </section>
@@ -415,11 +418,10 @@ footer li{overflow-wrap:anywhere}
             <option>Implementación ISO 45001</option>
             <option>Implementación ISO 14001</option>
             <option>Implementación ISO 22000</option>
-            <option>Normas Técnicas Peruanas</option>
-            <option>Auditoría y acompañamiento a la certificación</option>
+            <option>Implementación de Normas Técnicas Peruanas</option>
+            <option>Auditorías</option>
             <option>Capacitación a medida</option>
             <option>Digitalización y automatización</option>
-            <option>Otras normas técnicas</option>
             <option>Múltiples servicios</option>
           </select></div>
         <fieldset>
@@ -559,7 +561,7 @@ footer li{overflow-wrap:anywhere}
 
   <section class="panel">
     <h2><svg class="i"><use href="#i-chat"/></svg>Preguntas frecuentes</h2>
-    <details><summary>¿Qué normas implementan?</summary><p>ISO 9001, 27001, 37001, 45001, 14001 y 22000, además de Normas Técnicas Peruanas y otras normas técnicas nacionales e internacionales, según las necesidades de su organización.</p></details>
+    <details><summary>¿Qué normas implementan?</summary><p>ISO 9001, 27001, 37001, 45001, 14001 y 22000, además de la implementación de Normas Técnicas Peruanas.</p></details>
     <details><summary>¿En cuánto tiempo responden?</summary><p>Respondemos en menos de 24 horas.</p></details>
     <details><summary>¿La consultoría inicial tiene costo?</summary><p>No. La consultoría inicial es sin costo.</p></details>
     <details><summary>¿Atienden de forma presencial?</summary><p>De lunes a viernes atendemos de forma presencial y virtual. Los sábados la atención es solo virtual.</p></details>
@@ -637,11 +639,10 @@ function updateStatus(){
 /* ---- Servicios (una sola lista alimenta tarjetas, filtros y el selector del formulario) ---- */
 var CATS={
   iso:'Sistemas de gestión ISO',
-  ntp:'Normas Técnicas Peruanas',
+  ntp:'Implementación de Normas Técnicas Peruanas',
   auditoria:'Diagnóstico y auditorías',
   capacitacion:'Capacitación',
-  digital:'Digitalización y automatización',
-  otros:'Otras normas'
+  digital:'Digitalización y automatización'
 };
 var SERV=[
  {c:'iso',i:'award',t:'ISO 9001 · Gestión de la Calidad',o:'Estandariza procesos y eleva la satisfacción del cliente.',p:'Mejora la eficiencia operativa y fortalece tu reputación comercial.'},
@@ -657,10 +658,9 @@ var SERV=[
  {c:'ntp',i:'shield',t:'Calidad Regulatoria',d:'Asegura cumplimiento y reduce riesgos legales.',f:[]},
  {c:'ntp',i:'star',t:'Gestión de la Calidad de Servicios',d:'Mejora la calidad de los servicios y la experiencia ciudadana.',f:[]},
  {c:'auditoria',i:'search',t:'Diagnóstico de brechas',d:'Identificamos las brechas de su organización frente a la norma ISO que necesita, según las necesidades del negocio.',f:['ISO 9001, 27001, 37001, 45001 y otras']},
- {c:'auditoria',i:'file',t:'Auditorías y acompañamiento a la certificación',d:'Revisamos su sistema de gestión y le acompañamos hasta la certificación.',f:['Auditorías','Asesoría en la gestión de hallazgos','Acompañamiento hacia la certificación']},
+ {c:'auditoria',i:'file',t:'Auditorías',d:'Revisamos su sistema de gestión y le asesoramos en la gestión de los hallazgos.',f:['Asesoría en la gestión de hallazgos']},
  {c:'capacitacion',i:'grad',t:'Capacitación a medida',d:'Capacitación a medida para tu equipo.',f:['Herramientas de mejora continua','Lean manufacturing','BPM','Ofimática','Power BI','Interpretación de normas ISO']},
- {c:'digital',i:'cpu',t:'Digitalización y automatización',d:'Digitalización y automatización de tu sistema de gestión.',f:['Automatización de tareas']},
- {c:'otros',i:'building',t:'Otras normas técnicas',d:'Implementación y mantenimiento de otras normas técnicas nacionales e internacionales, según las necesidades de tu organización.',f:[]}
+ {c:'digital',i:'cpu',t:'Digitalización y automatización',d:'Digitalización y automatización de tu sistema de gestión.',f:['Automatización de tareas']}
 ];
 function ico(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>'}
 function cardServicio(s){
