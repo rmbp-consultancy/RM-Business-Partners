@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R&M Consultoría · Gestión por Procesos</title>
+  <!-- Font Awesome 6 (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== VARIABLES GLOBALES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --rojo-principal: #B00000;
+      --rojo-oscuro: #7A0000;
+      --rojo-claro: #E53935;
+      --gris-oscuro: #2E2E2E;
+      --gris-claro: #F7F7F7;
+      --blanco: #FFFFFF;
+      --gris-medio: #E0E0E0;
+      --dorado: #D4AF37;
+      --azul-profesional: #1A237E;
+      --azul-info: #2196F3;
+      --verde-exito: #28a745;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 25%, #f1f3f5 50%, #e9ecef 75%, #f8f9fa 100%);
+      background-size: 400% 400%;
+      animation: gradientBG 18s ease infinite;
+      color: var(--gris-oscuro);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== COMPONENTES REUTILIZABLES ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    h2 {
+      font-size: 2rem;
+      color: var(--azul-profesional);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--gris-medio);
+      position: relative;
+    }
+    h2 i { color: var(--rojo-principal); margin-right: 0.5rem; }
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, var(--rojo-principal), var(--dorado));
+    }
+    .btn, button, .btn-submit, .btn-servicio, .btn-cta, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--rojo-principal), var(--rojo-claro));
+      color: white;
+      box-shadow: 0 4px 12px rgba(176,0,0,0.2);
+    }
+    .btn:hover, button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(176,0,0,0.3);
+      background: linear-gradient(135deg, var(--rojo-oscuro), var(--rojo-principal));
+    }
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--gris-oscuro), #1a1a1a);
+    }
+    .btn-secondary:hover {
+      background: linear-gradient(135deg, #1a1a1a, #000);
+    }
+    .btn-cta {
+      background: var(--dorado);
+      color: var(--gris-oscuro);
+    }
+    .btn-cta:hover { background: white; }
+
+    /* ===== HEADER FIJO (BARRA SUPERIOR) ===== */
+    .main-header {
+      background: linear-gradient(135deg, var(--rojo-oscuro), var(--rojo-principal), var(--gris-oscuro));
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-bottom: 5px solid var(--dorado);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .main-header h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(to right, white, var(--dorado));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .main-header p { font-size: 1.2rem; opacity: 0.9; }
+
+    /* ===== NAVEGACIÓN CON PESTAÑAS (5 PÁGINAS VISIBLES) ===== */
+    .page-tabs {
+      background: var(--blanco);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--rojo-principal);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .tab-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.5rem 1rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-weight: 600;
+      color: var(--rojo-principal);
+      border-radius: 40px 40px 0 0;
+      transition: all 0.2s;
+      box-shadow: none;
+      font-size: 1rem;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn i { margin-right: 0.4rem; }
+    .tab-btn:hover {
+      background: rgba(176,0,0,0.05);
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      color: var(--rojo-oscuro);
+      border-bottom: 3px solid var(--rojo-principal);
+      background: linear-gradient(to top, #f9f9f9, white);
+      font-weight: 700;
+    }
+
+    /* ===== CONTENEDOR DE PÁGINAS (OCULTAR/MOSTRAR) ===== */
+    .page {
+      display: none;
+      animation: fadePage 0.4s ease;
+    }
+    .page.active-page {
+      display: block;
+    }
+    @keyframes fadePage {
+      from { opacity: 0.3; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== ESTILOS DE SECCIONES (reutilizados de los originales) ===== */
+    section, .card-section {
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border-left: 6px solid var(--rojo-principal);
+      transition: transform 0.2s;
+    }
+    section:hover { transform: translateY(-5px); }
+
+    /* grids */
+    .grid-2, .grid-3, .grid-4, .servicios-grid, .beneficios-grid, .valores-grid, .team-grid {
+      display: grid;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .grid-2 { grid-template-columns: repeat(2,1fr); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); }
+
+    /* tarjetas */
+    .card, .servicio-card, .beneficio-card, .valor-card, .team-card {
+      background: white;
+      border-radius: 15px;
+      padding: 1.8rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+      transition: all 0.3s;
+      border-top: 4px solid var(--rojo-principal);
+    }
+    .card:hover, .servicio-card:hover { transform: translateY(-8px); border-top-color: var(--dorado); }
+    .card i, .servicio-icon, .valor-icon, .beneficio-icon {
+      font-size: 2.5rem;
+      color: var(--rojo-principal);
+      margin-bottom: 1rem;
+    }
+    h3 { color: var(--azul-profesional); margin-bottom: 0.8rem; }
+
+    /* formularios */
+    .form-group { margin-bottom: 1.5rem; }
+    label { font-weight: 600; color: var(--gris-oscuro); display: block; margin-bottom: 0.3rem; }
+    label i { color: var(--rojo-principal); width: 1.5rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--gris-medio);
+      border-radius: 8px;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--rojo-principal);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(176,0,0,0.1);
+    }
+    .mensaje {
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-weight: 600;
+      animation: fadeIn 0.3s;
+    }
+    .mensaje.exito { background: #d4edda; color: #155724; border:1px solid #c3e6cb; }
+    .mensaje.error { background: #f8d7da; color: #721c24; border:1px solid #f5c6cb; }
+    .mensaje.info { background: #d1ecf1; color: #0c5460; }
+
+    /* footer */
+    .main-footer {
+      background: linear-gradient(135deg, var(--rojo-oscuro), var(--rojo-principal), var(--gris-oscuro));
+      color: white;
+      padding: 3rem 2rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 2rem;
+    }
+    .footer-logo { font-size: 1.8rem; color: var(--dorado); font-weight: 700; margin-bottom: 1rem; }
+    .footer-section h3 { color: var(--dorado); margin-bottom: 1rem; }
+    .footer-section ul { list-style: none; }
+    .footer-section li { margin-bottom: 0.5rem; }
+    .footer-section a { color: #ddd; text-decoration: none; }
+    .footer-section a:hover { color: var(--dorado); }
+    .social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
+    .social-icons a {
+      width: 40px; height: 40px; background: rgba(255,255,255,0.1);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: white; transition: 0.3s;
+    }
+    .social-icons a:hover { background: var(--dorado); transform: translateY(-3px); }
+    .copyright { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2); }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .tab-btn { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER (común) -->
+<header class="main-header">
+  <h1><i class="fas fa-chart-line"></i> R&M Consultoría · Gestión por Procesos</h1>
+  <p>ISO 9001 · 27001 · 19650 | Transformación organizacional</p>
+</header>
+
+<!-- BARRA DE PESTAÑAS (5 páginas visibles) -->
+<nav class="page-tabs">
+  <div class="tab-container">
+    <button class="tab-btn active" data-page="inicio"><i class="fas fa-home"></i> Inicio</button>
+    <button class="tab-btn" data-page="nosotros"><i class="fas fa-users"></i> Nosotros</button>
+    <button class="tab-btn" data-page="servicios"><i class="fas fa-cogs"></i> Servicios</button>
+    <button class="tab-btn" data-page="datos-empresa"><i class="fas fa-building"></i> Datos Empresa</button>
+    <button class="tab-btn" data-page="contacto"><i class="fas fa-envelope"></i> Contacto</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- Contenedor global de mensajes (éxito/error) -->
+  <div id="globalMensaje"></div>
+
+  <!-- ========== PÁGINA INICIO ========== -->
+  <div id="page-inicio" class="page active-page">
+    <section>
+      <h2><i class="fas fa-bullseye"></i> ¿Quiénes somos?</h2>
+      <p style="font-size:1.1rem">Somos una consultora especializada en mejora de procesos, con más de 15 años implementando sistemas de gestión bajo estándares ISO 9001, 27001 y 19650. Nuestro equipo certificado ofrece soluciones personalizadas para alcanzar la excelencia operativa.</p>
+    </section>
+
+    <section style="border-left-color: #4CAF50">
+      <h2><i class="fas fa-star"></i> Servicios destacados</h2>
+      <div class="grid-3">
+        <div class="card"><i class="fas fa-chart-bar"></i><h3>Planeamiento Estratégico</h3><p>Definimos la hoja de ruta hacia sus objetivos.</p></div>
+        <div class="card"><i class="fas fa-project-diagram"></i><h3>Optimización de Procesos</h3><p>Eficiencia y reducción de costos operativos.</p></div>
+        <div class="card"><i class="fas fa-shield-alt"></i><h3>Seguridad ISO 27001</h3><p>Proteja su información con estándares globales.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-address-card"></i> Contacto rápido</h2>
+      <p><i class="fas fa-phone"></i> +51 960 669 730  ·  <i class="fas fa-envelope"></i> rmbp.consultancy@gmail.com</p>
+      <p>Lun-Vie 8:00-18:00 · Sáb 9:00-13:00</p>
+      <div style="margin-top:1.5rem">
+        <button class="btn" onclick="cambiarPagina('contacto')"><i class="fas fa-paper-plane"></i> Ir a Contacto</button>
+        <button class="btn btn-secondary" onclick="cambiarPagina('datos-empresa')"><i class="fas fa-building"></i> Registrar Empresa</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== PÁGINA NOSOTROS ========== -->
+  <div id="page-nosotros" class="page">
+    <section>
+      <h2><i class="fas fa-eye"></i> Misión y Visión</h2>
+      <div class="grid-2">
+        <div class="card"><i class="fas fa-bullseye"></i><h3>Misión</h3><p>Impulsar organizaciones mediante gestión eficiente, innovadora y sostenible.</p></div>
+        <div class="card"><i class="fas fa-eye"></i><h3>Visión</h3><p>Ser líderes en consultoría por procesos en Latinoamérica.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2><i class="fas fa-handshake"></i> Valores</h2>
+      <div class="grid-4">
+        <div class="valor-card"><i class="fas fa-handshake"></i><h3>Integridad</h3><p>Ética y transparencia.</p></div>
+        <div class="valor-card"><i class="fas fa-star"></i><h3>Excelencia</h3><p>Mejora continua.</p></div>
+        <div class="valor-card"><i class="fas fa-lightbulb"></i><h3>Innovación</h3><p>Soluciones creativas.</p></div>
+        <div class="valor-card"><i class="fas fa-users"></i><h3>Compromiso</h3><p>Éxito del cliente.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2><i class="fas fa-certificate"></i> Certificaciones</h2>
+      <div style="display:flex; gap:2rem; flex-wrap:wrap; justify-content:center">
+        <div><i class="fas fa-certificate" style="font-size:3rem;color:var(--rojo-principal);"></i><p>ISO 9001:2015</p></div>
+        <div><i class="fas fa-shield-alt" style="font-size:3rem;color:var(--rojo-principal);"></i><p>ISO 27001:2022</p></div>
+        <div><i class="fas fa-building" style="font-size:3rem;color:var(--rojo-principal);"></i><p>ISO 19650</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== PÁGINA SERVICIOS ========== -->
+  <div id="page-servicios" class="page">
+    <section>
+      <h2><i class="fas fa-cogs"></i> Todos los servicios</h2>
+      <div class="servicios-grid grid-3">
+        <div class="servicio-card"><i class="fas fa-chart-bar"></i><h3>Planeamiento Estratégico</h3><p>Diagnóstico, definición y seguimiento de objetivos.</p></div>
+        <div class="servicio-card"><i class="fas fa-project-diagram"></i><h3>Optimización de Procesos</h3><p>Mapeo, automatización e indicadores.</p></div>
+        <div class="servicio-card"><i class="fas fa-certificate"></i><h3>ISO 9001</h3><p>Gestión de calidad y mejora continua.</p></div>
+        <div class="servicio-card"><i class="fas fa-shield-alt"></i><h3>ISO 27001</h3><p>Seguridad de la información.</p></div>
+        <div class="servicio-card"><i class="fas fa-building"></i><h3>ISO 19650 BIM</h3><p>Gestión de información en construcción.</p></div>
+        <div class="servicio-card"><i class="fas fa-robot"></i><h3>Transformación Digital</h3><p>Automatización, BI, datos.</p></div>
+      </div>
+    </section>
+    <section style="background:linear-gradient(145deg, #f5f5f5, white);">
+      <h2><i class="fas fa-clock"></i> Proceso de trabajo</h2>
+      <div class="grid-4" style="text-align:center">
+        <div><span style="background:var(--rojo-principal); color:white; border-radius:50%; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.5rem;">1</span><h4>Diagnóstico</h4></div>
+        <div><span style="background:var(--rojo-principal); color:white; border-radius:50%; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.5rem;">2</span><h4>Diseño</h4></div>
+        <div><span style="background:var(--rojo-principal); color:white; border-radius:50%; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.5rem;">3</span><h4>Implementación</h4></div>
+        <div><span style="background:var(--rojo-principal); color:white; border-radius:50%; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.5rem;">4</span><h4>Seguimiento</h4></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== PÁGINA DATOS EMPRESA (sin campos obligatorios, sin política) ========== -->
+  <div id="page-datos-empresa" class="page">
+    <section>
+      <h2><i class="fas fa-edit"></i> Registro de empresa</h2>
+      <p>Complete los datos que desee compartir con nosotros. (Ningún campo es obligatorio)</p>
+      <form id="formEmpresa" onsubmit="return enviarFormEmpresa(event)">
+        <input type="hidden" name="_subject" value="📋 Registro Empresa - R&M">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="">
+        <input type="hidden" name="_autoresponse" value="Gracias por contactar a R&M Consultoría.">
+
+        <div class="grid-2">
+          <div><label><i class="fas fa-building"></i> Razón Social</label><input type="text" id="razonSocial"></div>
+          <div><label><i class="fas fa-id-card"></i> RUC</label><input type="text" id="ruc" maxlength="11"></div>
+        </div>
+        <div class="grid-2">
+          <div><label><i class="fas fa-user"></i> Contacto</label><input type="text" id="contacto"></div>
+          <div><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="emailContacto"></div>
+        </div>
+        <div class="grid-2">
+          <div><label><i class="fas fa-phone"></i> Teléfono</label><input type="tel" id="telefonoContacto"></div>
+          <div><label><i class="fas fa-tag"></i> Servicio de interés</label>
+            <select id="interes"><option value="">Seleccione (opcional)</option><option value="ISO9001">ISO 9001</option><option value="27001">ISO 27001</option><option value="Procesos">Optimización</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-clipboard-list"></i> Descripción de necesidades</label>
+          <textarea id="descripcion" rows="3"></textarea>
+        </div>
+        <!-- Eliminado completamente el check de política de privacidad -->
+        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Enviar (sin compromiso)</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ========== PÁGINA CONTACTO (sin campos obligatorios) ========== -->
+  <div id="page-contacto" class="page">
+    <section>
+      <h2><i class="fas fa-envelope"></i> Contáctenos</h2>
+      <div class="grid-2">
+        <div>
+          <p><i class="fas fa-phone-alt"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/51960669730">+51 960 669 730</a></p>
+          <p><i class="fas fa-envelope"></i> <strong>Email:</strong> rmbp.consultancy@gmail.com</p>
+          <p><i class="fas fa-clock"></i> <strong>Horario:</strong> Lunes a Viernes 8:00-18:00</p>
+          <div class="social-icons" style="justify-content:flex-start;"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-facebook"></i></a></div>
+        </div>
+        <div>
+          <form id="formContacto" onsubmit="return enviarFormContacto(event)">
+            <input type="hidden" name="_subject" value="📧 Contacto web - R&M">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="">
+            <input type="hidden" name="_autoresponse" value="Gracias por escribir a R&M Consultoría. Le responderemos pronto.">
+
+            <div class="form-group"><label><i class="fas fa-user"></i> Nombre</label><input type="text" id="nombre"></div>
+            <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="correo"></div>
+            <div class="form-group"><label><i class="fas fa-phone"></i> Teléfono</label><input type="tel" id="telefono"></div>
+            <div class="form-group"><label><i class="fas fa-building"></i> Empresa</label><input type="text" id="empresa"></div>
+            <div class="form-group"><label><i class="fas fa-comment"></i> Mensaje</label><textarea id="mensaje" rows="3"></textarea></div>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- FOOTER COMÚN -->
+<footer class="main-footer">
+  <div class="footer-grid">
+    <div><div class="footer-logo">R&M</div><p>Transformamos organizaciones con excelencia en gestión por procesos.</p></div>
+    <div class="footer-section"><h3>Enlaces</h3><ul><li><a href="#" onclick="cambiarPagina('inicio');return false">Inicio</a></li><li><a href="#" onclick="cambiarPagina('nosotros');return false">Nosotros</a></li><li><a href="#" onclick="cambiarPagina('servicios');return false">Servicios</a></li><li><a href="#" onclick="cambiarPagina('datos-empresa');return false">Datos Empresa</a></li><li><a href="#" onclick="cambiarPagina('contacto');return false">Contacto</a></li></ul></div>
+    <div class="footer-section"><h3>Contacto</h3><ul><li><i class="fas fa-phone"></i> +51 960 669 730</li><li><i class="fas fa-envelope"></i> rmbp.consultancy@gmail.com</li></ul></div>
+  </div>
+  <div class="copyright"><p>© 2025 Consultoría R&M · Todos los derechos reservados</p></div>
+</footer>
+
+<!-- SCRIPT ÚNICO: navegación por pestañas + envío a formsubmit.co (sin validaciones) -->
+<script>
+  // ----- CAMBIO DE PÁGINA (pestañas) -----
+  function cambiarPagina(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+    const page = document.getElementById('page-'+pageId);
+    if (page) page.classList.add('active-page');
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.dataset.page === pageId);
+    if (activeBtn) activeBtn.classList.add('active');
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      cambiarPagina(btn.dataset.page);
+    });
+  });
+
+  // ----- FUNCIONES DE MENSAJE -----
+  function mostrarMensaje(texto, tipo) {
+    const cont = document.getElementById('globalMensaje');
+    cont.innerHTML = `<div class="mensaje ${tipo}">${texto}</div>`;
+    setTimeout(() => cont.innerHTML = '', 4000);
+  }
+
+  // ----- CONFIGURACIÓN FORMSUBMIT (mismo correo) -----
+  const EMAIL = "rmbp.consultancy@gmail.com";
+
+  // ---- FORMULARIO CONTACTO (sin validaciones) ----
+  window.enviarFormContacto = function(event) {
+    event.preventDefault();
+    const form = event.target;
+    form.action = `https://formsubmit.co/${EMAIL}`;
+    form.method = 'POST';
+    mostrarMensaje('⏳ Enviando... (puede tardar unos segundos)', 'info');
+    form.submit();
+    mostrarMensaje('✅ Mensaje enviado (si completó datos, llegará a nuestro correo)', 'exito');
+    form.reset();
+    return false;
+  };
+
+  // ---- FORMULARIO EMPRESA (sin validaciones) ----
+  window.enviarFormEmpresa = function(event) {
+    event.preventDefault();
+    const form = event.target;
+    form.action = `https://formsubmit.co/${EMAIL}`;
+    form.method = 'POST';
+    mostrarMensaje('⏳ Enviando registro...', 'info');
+    form.submit();
+    mostrarMensaje('✅ Registro enviado (si incluyó información, la recibiremos)', 'exito');
+    form.reset();
+    return false;
+  };
+
+  // solo formato amigable en RUC y teléfono (no bloquea)
+  document.addEventListener('input', function(e) {
+    if (e.target.id === 'ruc') e.target.value = e.target.value.replace(/\D/g,'').slice(0,11);
+    if (e.target.id === 'telefono' || e.target.id === 'telefonoContacto') 
+      e.target.value = e.target.value.replace(/[^0-9+]/g,'');
+  });
+</script>
+
+</body>
+</html>
