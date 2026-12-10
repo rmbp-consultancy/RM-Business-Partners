@@ -73,7 +73,8 @@ a{color:var(--red-text)}
 .nav{border-bottom:0;box-shadow:0 2px 14px rgba(0,0,0,.12)}
 .nav .wrap{gap:1rem;padding-block:.4rem}
 .tabs>.tab:first-child{margin-left:auto}.tabs>.tab:last-child{margin-right:auto}
-.tab{text-transform:uppercase;letter-spacing:.04em;font-size:.8rem;padding:.75rem .9rem;border-radius:8px 8px 0 0}
+.tab{text-transform:uppercase;letter-spacing:.03em;font-size:.78rem;padding:.75rem .7rem;border-radius:8px 8px 0 0;white-space:nowrap}
+@media (min-width:761px) and (max-width:1320px){.tab .i{display:none}}
 .navwa{flex:none;display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1.05rem;border-radius:999px;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;font:700 .82rem var(--f-display);text-decoration:none;box-shadow:0 3px 10px rgba(163,0,31,.25);transition:filter .2s,transform .2s}
 .navwa:hover{filter:brightness(1.1);transform:translateY(-1px)}
 @media (max-width:520px){.banner{height:94px;max-height:none;object-position:left center}}
@@ -98,6 +99,16 @@ main{padding-block:.4rem 2rem}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+/* Noticias */
+.fecha{margin:0 0 .35rem;font-size:.82rem;color:var(--muted)}
+.news .card{display:flex;flex-direction:column}
+.news .card .btn{margin-top:auto;align-self:flex-start}
+.news .card p:not(.cat):not(.fecha){margin-bottom:1rem}
+.fuente-nota{margin:1.2rem 0 0;font-size:.88rem;color:var(--muted)}
+/* Imágenes en movimiento (aparecen solo si existen los videos) */
+.vgrid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.vid{margin:0;border-radius:14px;overflow:hidden;background:#1b1214;aspect-ratio:16/9;max-height:420px;box-shadow:0 8px 24px rgba(40,10,10,.12)}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
 /* Ofrecemos: 5 tarjetas, la segunda fila queda centrada */
 .g5{grid-template-columns:repeat(6,1fr)}
 .g5>.card{grid-column:span 2}
@@ -166,9 +177,9 @@ a.card:hover,.card.lift:hover{transform:translateY(-5px);border-top-color:var(--
 
 /* Servicios: filtros y proceso */
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
-.chipb{padding:.45rem .95rem;border:2px solid var(--line);border-radius:99px;background:var(--surface);color:var(--fg);font:600 .88rem var(--f-display);cursor:pointer;transition:background .2s,border-color .2s}
-.chipb:hover{border-color:var(--red-text)}
-.chipb[aria-pressed="true"]{background:var(--red-soft);border-color:var(--red-text);color:var(--red-text)}
+.chipb,.chipn{padding:.45rem .95rem;border:2px solid var(--line);border-radius:99px;background:var(--surface);color:var(--fg);font:600 .88rem var(--f-display);cursor:pointer;transition:background .2s,border-color .2s}
+.chipb:hover,.chipn:hover{border-color:var(--red-text)}
+.chipb[aria-pressed="true"],.chipn[aria-pressed="true"]{background:var(--red-soft);border-color:var(--red-text);color:var(--red-text)}
 .count{margin:0 0 1.1rem;color:var(--muted);font-size:.93rem}
 .pasos{display:flex;flex-wrap:wrap;gap:.6rem}
 .paso{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1.1rem .5rem .5rem;border:2px solid var(--line);border-radius:99px;background:var(--surface);color:var(--fg);font:600 .95rem var(--f-display);cursor:pointer}
@@ -283,6 +294,7 @@ footer li{overflow-wrap:anywhere}
       <a class="tab active" href="#inicio" data-go="inicio"><svg class="i"><use href="#i-home"/></svg>Inicio</a>
       <a class="tab" href="#nosotros" data-go="nosotros"><svg class="i"><use href="#i-users"/></svg>Nosotros</a>
       <a class="tab" href="#servicios" data-go="servicios"><svg class="i"><use href="#i-sliders"/></svg>Servicios</a>
+      <a class="tab" href="#noticias" data-go="noticias"><svg class="i"><use href="#i-file"/></svg>Noticias</a>
       <a class="tab" href="#datos-empresa" data-go="datos-empresa"><svg class="i"><use href="#i-building"/></svg>Registrar Empresa</a>
       <a class="tab" href="#contacto" data-go="contacto"><svg class="i"><use href="#i-mail"/></svg>Contacto</a>
     </div>
@@ -313,6 +325,15 @@ footer li{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section class="panel" id="videoPanel" hidden>
+    <h2><svg class="i"><use href="#i-users"/></svg>Trabajamos junto a tu equipo</h2>
+    <p class="lead" style="margin-top:0">Escuchamos, conversamos y construimos contigo el sistema de gestión que tu organización necesita.</p>
+    <div class="vgrid" id="vgrid">
+      <figure class="vid"><video muted loop playsinline autoplay preload="metadata" aria-label="Equipo de trabajo dialogando"><source src="dialogo.mp4" type="video/mp4"></video></figure>
+      <figure class="vid"><video muted loop playsinline autoplay preload="metadata" aria-label="Reunión de trabajo con un cliente"><source src="dialogo2.mp4" type="video/mp4"></video></figure>
+    </div>
+  </section>
+
   <section class="panel">
     <h2><svg class="i"><use href="#i-star"/></svg>Ofrecemos</h2>
     <div class="grid g5">
@@ -323,6 +344,13 @@ footer li{overflow-wrap:anywhere}
       <a class="card" href="#servicios" data-filter="digital"><span class="ico"><svg class="i"><use href="#i-cpu"/></svg></span><h3>Digitalización y automatización</h3><p>Digitalización y automatización de tu sistema de gestión.</p></a>
     </div>
     <p style="margin:1.3rem 0 0"><a class="btn ghost" href="#servicios" data-filter="todos">Ver todos los servicios</a></p>
+  </section>
+
+  <section class="panel news">
+    <h2><svg class="i"><use href="#i-file"/></svg>Últimas noticias</h2>
+    <p class="muted" style="margin-top:0">Novedades de normas ISO, Normas Técnicas Peruanas, seguridad y salud, y cumplimiento que pueden afectar a tu organización.</p>
+    <div class="grid g3" id="newsHome"></div>
+    <p style="margin:1.3rem 0 0"><a class="btn ghost" href="#noticias">Ver todas las noticias</a></p>
   </section>
 
   <section class="panel">
@@ -400,6 +428,23 @@ footer li{overflow-wrap:anywhere}
     <h2><svg class="i"><use href="#i-send"/></svg>Conversemos sobre el crecimiento de tu organización</h2>
     <p>Contáctenos hoy mismo y reciba una consultoría inicial sin costo.</p>
     <a class="btn gold" href="#contacto"><svg class="i"><use href="#i-clock"/></svg>Agenda una reunión</a>
+  </section>
+</div>
+
+<!-- ========== NOTICIAS ========== -->
+<div class="view" id="v-noticias" hidden>
+  <section class="panel news">
+    <h2><svg class="i"><use href="#i-file"/></svg>Noticias del sector</h2>
+    <p class="muted" style="margin-top:0">Seleccionamos novedades sobre las líneas en las que trabajamos: sistemas de gestión ISO, Normas Técnicas Peruanas, seguridad y salud en el trabajo, cumplimiento y digitalización.</p>
+    <div class="chips" id="nchips" role="group" aria-label="Filtrar noticias por tema"></div>
+    <p class="count" id="newsCount" aria-live="polite"></p>
+    <div class="grid g3" id="newsGrid"></div>
+    <p class="fuente-nota">Resúmenes elaborados por R&amp;M Business Partners. El contenido completo pertenece a cada fuente. Última revisión: <span id="newsUpd"></span>.</p>
+  </section>
+  <section class="panel cta">
+    <h2><svg class="i"><use href="#i-chat"/></svg>¿Cómo te afecta esto?</h2>
+    <p>Te ayudamos a entender qué cambios aplican a tu organización y cómo prepararte.</p>
+    <a class="btn gold" href="#contacto"><svg class="i"><use href="#i-chat"/></svg>Conversemos</a>
   </section>
 </div>
 
@@ -595,7 +640,7 @@ footer li{overflow-wrap:anywhere}
     <div class="fgrid2">
       <div><div class="flogo"><span class="logo inv">R&amp;M</span></div><p><strong>Business Partners E.I.R.L.</strong><br>Consultoría en sistemas de gestión ISO.<br>Construimos confianza. Impulsamos tu crecimiento.</p></div>
       <div><h3>Enlaces rápidos</h3><ul>
-        <li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#datos-empresa">Registrar Empresa</a></li><li><a href="#contacto">Contacto</a></li>
+        <li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#noticias">Noticias</a></li><li><a href="#datos-empresa">Registrar Empresa</a></li><li><a href="#contacto">Contacto</a></li>
       </ul></div>
       <div><h3>Contacto</h3><ul>
         <li><svg class="i"><use href="#i-phone"/></svg> <span data-phone>+51 960 669 730</span></li>
@@ -707,6 +752,55 @@ function setFilter(k){
   $('#svcCount').textContent='Mostrando '+n+' de '+SERV.length+' servicios';
 }
 
+/* ---- Noticias (actualizar esta lista; se ordena sola por fecha) ---- */
+var NCATS={iso:'Normas ISO',ntp:'Normas Técnicas Peruanas',sst:'Seguridad y salud',cumplimiento:'Cumplimiento y antisoborno',digital:'Digitalización y TI'};
+var NEWS_UPDATED='9 de diciembre de 2026';
+var NEWS=[
+ {d:'2026-12-07',c:'iso',t:'ISO 9001:2026 es una evolución, y la transición llega hasta 2029',r:'La nueva edición mantiene los diez capítulos de la versión 2015, así que no obliga a rehacer el sistema de calidad desde cero. Refuerza la alineación con la estrategia, la ética y la resiliencia. Los certificados bajo ISO 9001:2015 dejan de ser válidos el 30 de septiembre de 2029.',s:'Revista IMEF',u:'https://www.revista.imef.org.mx/articulo/el-futuro-de-la-gestion-de-la-calidad-iso-9001-de-la-version-2015-a-la-2026/'},
+ {d:'2026-11-26',c:'ntp',t:'Inacal aprueba 39 Normas Técnicas Peruanas en su versión 2026',r:'A través de la Resolución Directoral N.° 000029-2026-INACAL/DN, el Ministerio de la Producción actualizó normas para sectores productivos y de servicios.',s:'El Peruano',u:'https://elperuano.pe/noticia/309772-inacal-aprueba-39-normas-tecnicas-peruanas-para-sectores-productivos-y-de-servicios'},
+ {d:'2026-09-16',c:'iso',t:'ISO publica la nueva edición de ISO 9001',r:'El 16 de septiembre de 2026 se lanzó ISO 9001:2026, que reemplaza a la versión 2015. ISO la presenta como una evolución natural que permite aprovechar los sistemas de gestión que las organizaciones ya tienen.',s:'ISO',u:'https://www.iso.org/es/actualidad/2026/09/ISO9001-2026'},
+ {d:'2026-09-12',c:'cumplimiento',t:'Se anula la primera sentencia de responsabilidad penal corporativa bajo la Ley 30424',r:'La Sala Penal de Apelaciones Nacional cuestionó, entre otros puntos, que no se analizara la existencia y eficacia del modelo de prevención de la empresa, que incluía una certificación ISO 37001.',s:'CMS Perú',u:'https://cms.law/es/per/publication/la-sala-penal-de-apelaciones-nacional-anula-la-primera-sentencia-sobre-responsabilidad-penal-corporativa-bajo-la-ley-n-30424'},
+ {d:'2026-09-03',c:'sst',t:'Sunafil actualiza cómo investiga los accidentes de trabajo',r:'La versión 2 de su directiva incorpora una revisión previa de las denuncias en seguridad y salud, y prevé informar a la Fiscalía cuando una resolución firme concluya que un accidente se debió a incumplimientos.',s:'Infobae',u:'https://www.infobae.com/peru/2026/09/03/accidentes-de-trabajo-que-deben-tener-en-cuenta-las-empresas-ante-una-inspeccion-de-sunafil/'},
+ {d:'2026-08-31',c:'digital',t:'Nuevas normas peruanas sobre gestión de proyectos, privacidad y continuidad tecnológica',r:'Inacal aprobó cuatro normas, entre ellas el vocabulario de gestión de proyectos, programas y portafolios, el marco de privacidad y la preparación de las TIC para la continuidad del negocio.',s:'Inacal',u:'https://www.gob.pe/institucion/inacal/noticias/1436438-inacal-aprueba-cuatro-normas-tecnicas-para-fortalecer-la-gestion-empresarial-la-proteccion-de-datos-y-la-calidad-de-los-alimentos'},
+ {d:'2026-07-03',c:'sst',t:'ISO 45001 avanza hacia su primera revisión',r:'El borrador ya está disponible. La versión revisada se espera para 2027 y, según lo previsto, tendría un periodo de transición de tres años, como en ISO 9001 e ISO 14001.',s:'DNV',u:'https://www.dnv.com/ar/news/2026/borrador-iso-45001-2027-publicado/'},
+ {d:'2026-04',c:'iso',t:'ISO 14001:2026 ya está publicada',r:'La norma de gestión ambiental fue la primera de las grandes normas ISO en renovarse este año. La siguieron ISO 9001 y queda pendiente ISO 45001, prevista para 2027.',s:'AENOR',u:'https://revista.aenor.com/425/mas-enfoque-al-bienestar-en-la-futura-iso-450012027.html'}
+];
+var MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function fechaNews(d){var p=d.split('-'),m=MESES[+p[1]-1];return p.length===2?m.charAt(0).toUpperCase()+m.slice(1)+' '+p[0]:(+p[2])+' '+m+' '+p[0]}
+function cardNoticia(n){
+  return '<article class="card"><p class="cat">'+NCATS[n.c]+'</p><p class="fecha">'+fechaNews(n.d)+' · '+n.s+'</p><h3>'+n.t+'</h3><p>'+n.r+'</p><a class="btn sm ghost" target="_blank" rel="noopener" href="'+n.u+'">Leer en la fuente</a></article>';
+}
+function renderNoticias(){
+  NEWS.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
+  $('#newsHome').innerHTML=NEWS.slice(0,3).map(cardNoticia).join('');
+  $('#newsGrid').innerHTML=NEWS.map(function(n){return cardNoticia(n).replace('<article class="card"','<article class="card" data-cat="'+n.c+'"')}).join('');
+  $('#nchips').innerHTML=['todos'].concat(Object.keys(NCATS)).map(function(k){
+    return '<button type="button" class="chipn" data-nf="'+k+'" aria-pressed="'+(k==='todos')+'">'+(k==='todos'?'Todas':NCATS[k])+'</button>';
+  }).join('');
+  $('#newsUpd').textContent=NEWS_UPDATED;
+  setNFilter('todos');
+}
+function setNFilter(k){
+  var n=0;
+  $$('.chipn').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.nf===k))});
+  $$('#newsGrid .card').forEach(function(c){var h=k!=='todos'&&c.dataset.cat!==k;c.hidden=h;if(!h)n++});
+  $('#newsCount').textContent='Mostrando '+n+' de '+NEWS.length+' noticias';
+}
+
+/* ---- Imágenes en movimiento: la sección aparece solo si existen dialogo.mp4 / dialogo2.mp4 ---- */
+function initVideos(){
+  var panel=$('#videoPanel');if(!panel)return;
+  $$('#vgrid .vid').forEach(function(f){
+    var v=$('video',f),src=$('source',f);
+    var ok=function(){panel.hidden=false;if(reduce){v.removeAttribute('autoplay');v.pause();v.controls=true}};
+    var bad=function(){f.remove()};
+    src.addEventListener('error',bad);
+    v.addEventListener('error',bad);
+    v.addEventListener('loadedmetadata',ok);
+    if(v.readyState>=1)ok();
+  });
+}
+
 /* ---- Proceso de trabajo ---- */
 var PASOS=[
  ['Diagnóstico de brechas','Identificamos las brechas de su organización frente a la norma que necesita.'],
@@ -724,11 +818,12 @@ function renderPasos(){
 }
 
 /* ---- Navegación por vistas (hash) ---- */
-var VIEWS=['inicio','nosotros','servicios','datos-empresa','contacto'];
+var VIEWS=['inicio','nosotros','servicios','noticias','datos-empresa','contacto'];
 var HERO={
   'inicio':['R&M Business Partners','Consultoría en sistemas de gestión ISO'],
   'nosotros':['Nosotros','Un aliado estratégico para el crecimiento sostenible de tu organización'],
   'servicios':['Nuestros Servicios','Implementación, auditoría y capacitación en sistemas de gestión ISO'],
+  'noticias':['Noticias','Novedades de normas ISO, Normas Técnicas Peruanas, SST y cumplimiento'],
   'datos-empresa':['Registrar Empresa','Registre su empresa y reciba un diagnóstico personalizado sin costo'],
   'contacto':['Contacto','Conversemos sobre el crecimiento de tu organización']
 };
@@ -853,6 +948,7 @@ document.addEventListener('click',function(e){
     if(a.dataset.filter)setFilter(a.dataset.filter);
   }
   var ch=e.target.closest('.chipb');if(ch)setFilter(ch.dataset.f);
+  var cn=e.target.closest('.chipn');if(cn)setNFilter(cn.dataset.nf);
   var ps=e.target.closest('.paso');if(ps)setPaso(+ps.dataset.k);
 });
 
@@ -869,7 +965,9 @@ $('#themeBtn').addEventListener('click',function(){
 /* ---- Arranque ---- */
 applyConfig();
 renderServicios();
+renderNoticias();
 renderPasos();
+initVideos();
 renderPreview();
 updateStatus();
 setInterval(updateStatus,60000);
