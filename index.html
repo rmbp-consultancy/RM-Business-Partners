@@ -1326,31 +1326,37 @@ initReveal();
 })();
 </script>
 <script>
-/* Contador de visitas: suma 1 cada vez que se carga la página y lo muestra en el banner y en el pie.
-   Usa un contador gratuito en línea, compartido por todos los visitantes. Si ninguno responde,
-   cuenta solo en el navegador de cada persona. */
+/* Contador de visitas: suma 1 cada vez que se carga la página (también con Ctrl+R) y lo muestra en el banner y en el pie.
+   Usa UN SOLO contador gratuito en línea, compartido por todos los visitantes. No se mezclan servicios distintos:
+   si el servicio no responde, se muestra el último número conocido sin sumar nada. */
 (function(){
 'use strict';
-var NAMESPACE='rmbp-consultancy';   /* nombre único de este sitio: cámbielo si lo desea */
-var CLAVE='visitas';
+var NAMESPACE='rmbp-consultancy';   /* nombre único de este sitio */
+var CLAVE='visitas-v2';             /* contador nuevo: empieza en 0 y se suma a OFFSET */
+var OFFSET=340;                     /* visitas acumuladas antes de este contador */
+var CACHE=NAMESPACE+':'+CLAVE+':ultimo';
+
 function conTimeout(url,ms){
-  var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||5000);
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||6000);
   return fetch(url,{signal:c.signal,cache:'no-store'}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e});
 }
+function leerCache(){
+  try{var v=parseInt(localStorage.getItem(CACHE),10);return isNaN(v)?null:v}catch(e){return null}
+}
+function guardarCache(v){try{localStorage.setItem(CACHE,String(v))}catch(e){}}
+
 function registrar(){
   return conTimeout('https://api.counterapi.dev/v1/'+NAMESPACE+'/'+CLAVE+'/up')
     .then(function(r){if(!r.ok)throw 0;return r.json()})
-    .then(function(d){if(typeof d.count!=='number')throw 0;return{n:d.count,global:true}})
-    .catch(function(){
-      return conTimeout('https://abacus.jasoncameron.dev/hit/'+NAMESPACE+'/'+CLAVE)
-        .then(function(r){if(!r.ok)throw 0;return r.json()})
-        .then(function(d){if(typeof d.value!=='number')throw 0;return{n:d.value,global:true}});
+    .then(function(d){
+      if(typeof d.count!=='number')throw 0;
+      var total=OFFSET+d.count;
+      guardarCache(total);
+      return{n:total,global:true};
     })
     .catch(function(){
-      try{
-        var k=NAMESPACE+':'+CLAVE,n=(parseInt(localStorage.getItem(k),10)||0)+1;
-        localStorage.setItem(k,n);return{n:n,global:false};
-      }catch(e){return{n:1,global:false}}
+      var c=leerCache();
+      return{n:c===null?OFFSET:c,global:false};
     });
 }
 function animar(els,destino){
@@ -1363,23 +1369,10 @@ function animar(els,destino){
     if(p<1)requestAnimationFrame(paso);
   })(t0);
 }
-/* Protección contra reinicios: si el servicio devuelve un número menor que BASE, se asume que
-   se reinició y se suma BASE. Además, cada navegador recuerda el mayor número visto y nunca muestra uno menor.
-   Actualice BASE de vez en cuando con el conteo real más reciente. */
-var BASE=311;
-function protegido(r){
-  var n=r.n;
-  if(!r.global||n<BASE)n=BASE+n;
-  try{
-    var k=NAMESPACE+':max',m=parseInt(localStorage.getItem(k),10)||0;
-    if(n<m)n=m;else localStorage.setItem(k,n);
-  }catch(e){}
-  return n;
-}
 registrar().then(function(r){
-  animar([].slice.call(document.querySelectorAll('.visit-count')),protegido(r));
+  animar([].slice.call(document.querySelectorAll('.visit-count')),r.n);
   [].slice.call(document.querySelectorAll('.visit-chip,.visit-box')).forEach(function(el){
-    el.title=r.global?'Visitas totales al sitio':'Contador local de este navegador';
+    el.title=r.global?'Visitas totales al sitio':'Último valor conocido (sin conexión al contador)';
   });
 });
 })();
