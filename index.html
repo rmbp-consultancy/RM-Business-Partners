@@ -251,6 +251,25 @@ footer li{overflow-wrap:anywhere}
   *{transition:none!important}
 }
 
+
+/* ===== Privacidad y libro de reclamaciones ===== */
+.privacy{display:flex;gap:.8rem;align-items:flex-start;margin:0 0 1rem;padding:.9rem 1rem;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface-2)}
+.privacy>.i{width:1.6rem;height:1.6rem;color:var(--ok);margin-top:.15rem}
+.privacy p{margin:0;font-size:.92rem;color:var(--muted)}
+.privacy strong{color:var(--heading)}
+.privacy a{font-weight:700}
+.ppol ul{margin:.6rem 0 0;padding-left:1.2rem;color:var(--muted)}
+.ppol li{margin-bottom:.4rem}
+.rec-link{display:inline-flex;align-items:center;gap:.35rem;margin-top:1rem;padding:.2rem .55rem;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:transparent;color:rgba(255,255,255,.85);font:600 .72rem var(--f-display);cursor:pointer}
+.rec-link:hover{color:var(--gold);border-color:var(--gold)}
+.rec-link .i{width:.95rem;height:.95rem}
+dialog.rec{width:min(640px,94vw);max-height:90vh;padding:0;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg)}
+dialog.rec::backdrop{background:rgba(0,0,0,.55)}
+.rec-in{padding:1.4rem 1.4rem 1.2rem}
+.rec-in h2{margin:0 0 .3rem;font-size:1.3rem;color:var(--heading)}
+.rec-in h3{margin:1rem 0 .6rem;font-size:1rem;color:var(--heading)}
+.rec-x{float:right;border:0;background:transparent;color:var(--fg);font-size:1.6rem;line-height:1;cursor:pointer}
+
 /* ===== Corrección: el atributo hidden debe ocultar también tarjetas con display propio ===== */
 [hidden]{display:none!important}
 
@@ -618,6 +637,7 @@ footer li{overflow-wrap:anywhere}
           </div>
         </fieldset>
         <div class="field"><label for="e_desc">Descripción de necesidades</label><textarea id="e_desc" placeholder="Cuéntenos qué quiere mejorar en su organización"></textarea></div>
+        <div class="privacy"><svg class="i"><use href="#i-shield"/></svg><p><strong>Sus datos están protegidos.</strong> Los usamos únicamente para evaluar su caso y contactarle, no los vendemos ni los compartimos con terceros, y puede solicitar su acceso, rectificación o eliminación cuando desee. <a href="#politica-privacidad" data-ppol>Ver política de privacidad</a></p></div>
         <div class="row">
           <button class="btn" type="submit"><svg class="i"><use href="#i-send"/></svg>Preparar registro</button>
           <button class="btn ghost" type="reset">Limpiar</button>
@@ -641,6 +661,19 @@ footer li{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section class="panel ppol" id="politica-privacidad">
+    <h2><svg class="i"><use href="#i-shield"/></svg>Política de privacidad</h2>
+    <p class="muted">Su confianza es importante para nosotros. Así tratamos la información que usted nos comparte al registrar su empresa.</p>
+    <ul>
+      <li><strong>Finalidad:</strong> usamos sus datos solo para analizar su caso, preparar el diagnóstico y la propuesta, y comunicarnos con usted.</li>
+      <li><strong>Sin terceros:</strong> no vendemos, alquilamos ni compartimos su información con terceros con fines comerciales.</li>
+      <li><strong>Información voluntaria:</strong> ningún campo es obligatorio; comparta solo lo que desee.</li>
+      <li><strong>Sin envío automático:</strong> esta página no envía nada por sí sola; usted decide si lo remite por WhatsApp o correo.</li>
+      <li><strong>Sus derechos:</strong> puede solicitar el acceso, rectificación, cancelación u oposición al uso de sus datos, conforme a la Ley N.° 29733, Ley de Protección de Datos Personales del Perú. Escríbanos a <strong data-email>rmbp.consultancy@gmail.com</strong>.</li>
+      <li><strong>Seguridad y conservación:</strong> tomamos medidas razonables para proteger su información y la conservamos solo el tiempo necesario para atender su solicitud.</li>
+    </ul>
+  </section>
+
   <section class="panel">
     <h2><svg class="i"><use href="#i-star"/></svg>Beneficios de registrar su empresa</h2>
     <div class="grid g4">
@@ -656,7 +689,7 @@ footer li{overflow-wrap:anywhere}
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Registro</h3><p>Complete el formulario con los datos de su empresa</p></div>
       <div class="step"><div class="n">2</div><h3>Análisis</h3><p>Nuestro equipo evalúa su información en 24-48 horas</p></div>
-      <div class="step"><div class="n">3</div><h3>Contacto</h3><p>Nos comunicamos para coordinar una reunión virtual</p></div>
+      <div class="step"><div class="n">3</div><h3>Contacto</h3><p>Nos comunicamos para coordinar una reunión</p></div>
       <div class="step"><div class="n">4</div><h3>Diagnóstico</h3><p>Presentamos un diagnóstico preliminar sin compromiso</p></div>
       <div class="step"><div class="n">5</div><h3>Propuesta</h3><p>Recibe una propuesta personalizada de mejora</p></div>
     </div>
@@ -734,8 +767,8 @@ footer li{overflow-wrap:anywhere}
   <section class="panel">
     <h2><svg class="i"><use href="#i-clock"/></svg>Horarios de atención</h2>
     <div class="grid g3">
-      <div class="hcard" data-days="1,2,3,4,5"><svg class="i"><use href="#i-clock"/></svg><h3>Lunes - Viernes</h3><p>8:00 AM - 6:00 PM</p><p>Atención presencial y virtual</p></div>
-      <div class="hcard" data-days="6"><svg class="i"><use href="#i-clock"/></svg><h3>Sábados</h3><p>9:00 AM - 1:00 PM</p><p>Solo atención virtual</p></div>
+      <div class="hcard" data-days="1,2,3,4,5"><svg class="i"><use href="#i-clock"/></svg><h3>Lunes - Viernes</h3><p>8:00 AM - 6:00 PM</p></div>
+      <div class="hcard" data-days="6"><svg class="i"><use href="#i-clock"/></svg><h3>Sábados</h3><p>9:00 AM - 1:00 PM</p></div>
       <div class="hcard" data-days="0"><svg class="i"><use href="#i-clock"/></svg><h3>Domingos</h3><p>Cerrado</p><p>Escríbanos y le respondemos el lunes</p></div>
     </div>
   </section>
@@ -745,7 +778,7 @@ footer li{overflow-wrap:anywhere}
     <details><summary>¿Qué normas implementan?</summary><p>ISO 9001, 27001, 37001, 45001, 14001 y 22000, además de la implementación de Normas Técnicas Peruanas.</p></details>
     <details><summary>¿En cuánto tiempo responden?</summary><p>Respondemos en menos de 24 horas.</p></details>
     <details><summary>¿La consultoría inicial tiene costo?</summary><p>No. La consultoría inicial es sin costo.</p></details>
-    <details><summary>¿Atienden de forma presencial?</summary><p>De lunes a viernes atendemos de forma presencial y virtual. Los sábados la atención es solo virtual.</p></details>
+    <details><summary>¿Cuál es su horario de atención?</summary><p>Brindamos atención de lunes a viernes de 8:00 a 18:00 y los sábados de 9:00 a 13:00 (hora de Lima).</p></details>
   </section>
 </div>
 
@@ -766,9 +799,52 @@ footer li{overflow-wrap:anywhere}
       </ul></div>
       <div><h3>Visitas</h3><div class="visit-box" title="Visitas totales al sitio"><svg class="i"><use href="#i-eye"/></svg><span class="visit-count visit-num">…</span><small>visitas al sitio</small></div></div>
     </div>
+    <div style="text-align:center"><button type="button" class="rec-link" id="recOpen"><svg class="i"><use href="#i-file"/></svg>Libro de Reclamaciones</button></div>
     <p class="copy">&copy; <span data-year>2026</span> R&amp;M Business Partners E.I.R.L. Todos los derechos reservados.</p>
   </div>
 </footer>
+
+<dialog class="rec" id="recDlg" aria-labelledby="recTit">
+  <div class="rec-in">
+    <button type="button" class="rec-x" id="recClose" aria-label="Cerrar">&times;</button>
+    <h2 id="recTit">Libro de Reclamaciones virtual</h2>
+    <p class="muted" style="font-size:.92rem">R&amp;M Business Partners E.I.R.L. Complete el formulario y envíe su hoja de reclamación por el canal que prefiera.</p>
+    <form id="f_reclamo" novalidate>
+      <h3>1. Identificación del consumidor</h3>
+      <div class="fgrid">
+        <div class="field"><label for="r_nombre">Nombre completo</label><input id="r_nombre" type="text" autocomplete="name"></div>
+        <div class="field"><label for="r_doc">DNI / CE / RUC</label><input id="r_doc" type="text" inputmode="numeric"></div>
+        <div class="field"><label for="r_email">Correo electrónico</label><input id="r_email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="r_tel">Teléfono</label><input id="r_tel" type="tel" data-telin autocomplete="tel"></div>
+      </div>
+      <h3>2. Identificación del servicio contratado</h3>
+      <div class="field"><label for="r_serv">Servicio</label><input id="r_serv" type="text" placeholder="Ej: Diagnóstico de brechas ISO 9001"></div>
+      <h3>3. Detalle de la reclamación</h3>
+      <div class="fgrid">
+        <div class="field"><label for="r_tipo">Tipo</label><select id="r_tipo"><option>Reclamo</option><option>Queja</option></select></div>
+        <div class="field"><label for="r_monto">Monto reclamado (opcional)</label><input id="r_monto" type="text" placeholder="S/"></div>
+      </div>
+      <div class="field"><label for="r_det">Detalle</label><textarea id="r_det" placeholder="Describa lo ocurrido"></textarea></div>
+      <div class="field"><label for="r_ped">Pedido del consumidor</label><textarea id="r_ped" style="min-height:4rem" placeholder="¿Qué solicita como solución?"></textarea></div>
+      <p class="note" style="margin-bottom:1rem">Reclamo: disconformidad con el servicio. Queja: disconformidad con la atención. Sus datos se usan solo para atender esta hoja (Ley N.° 29733).</p>
+      <div class="row">
+        <button class="btn" type="submit"><svg class="i"><use href="#i-send"/></svg>Preparar hoja</button>
+        <button class="btn ghost" type="reset">Limpiar</button>
+      </div>
+      <p class="err" role="status" hidden></p>
+      <div class="result" hidden>
+        <h3>Hoja de reclamación lista para enviar</h3>
+        <textarea readonly aria-label="Texto de la hoja de reclamación"></textarea>
+        <div class="row">
+          <a class="btn wa" data-send="wa" target="_blank" rel="noopener" href="#"><svg class="i"><use href="#i-chat"/></svg>Enviar por WhatsApp</a>
+          <a class="btn" data-send="mail" href="#"><svg class="i"><use href="#i-mail"/></svg>Abrir en mi correo</a>
+          <button class="btn ghost" type="button" data-copy="msg"><svg class="i"><use href="#i-copy"/></svg><span class="lbl">Copiar texto</span></button>
+        </div>
+        <p class="note">Esta página no envía la hoja por sí sola. Se dirige a <strong data-email>rmbp.consultancy@gmail.com</strong> y al WhatsApp <strong data-phone>+51 960 669 730</strong>.</p>
+      </div>
+    </form>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -996,6 +1072,9 @@ function empresaPairs(){
 function contactoPairs(){
   return [['Nombre',val('c_nombre')],['Correo',val('c_email')],['Teléfono',val('c_tel')],['Empresa',val('c_empresa')],['Servicio de interés',val('c_interes')],['Mensaje',val('c_mensaje')]];
 }
+function reclamoPairs(){
+  return [['Fecha',new Date().toLocaleDateString('es-PE')],['Nombre',val('r_nombre')],['Documento',val('r_doc')],['Correo',val('r_email')],['Teléfono',val('r_tel')],['Servicio',val('r_serv')],['Tipo',val('r_tipo')],['Monto reclamado',val('r_monto')],['Detalle',val('r_det')],['Pedido del consumidor',val('r_ped')]];
+}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function renderPreview(){
   var ps=empresaPairs().filter(function(p){return p[1]});
@@ -1021,6 +1100,7 @@ function prepare(form,cfg,silent){
 }
 var CFG={
   f_empresa:{head:'Registro de empresa desde la web de R&M Business Partners',subject:'Registro de empresa - R&M Business Partners',pairs:empresaPairs},
+  f_reclamo:{head:'Hoja de reclamación virtual - R&M Business Partners',subject:'Libro de Reclamaciones - R&M Business Partners',pairs:reclamoPairs},
   f_contacto:{head:'Consulta desde la web de R&M Business Partners',subject:'Consulta web - R&M Business Partners',pairs:contactoPairs}
 };
 Object.keys(CFG).forEach(function(id){
@@ -1068,6 +1148,21 @@ document.addEventListener('click',function(e){
   var cn=e.target.closest('.chipn');if(cn)setNFilter(cn.dataset.nf);
   var ps=e.target.closest('.paso');if(ps)setPaso(+ps.dataset.k);
 });
+
+/* ---- Libro de reclamaciones y política de privacidad ---- */
+(function(){
+  var dlg=$('#recDlg');
+  $('#recOpen').addEventListener('click',function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+  $('#recClose').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-ppol]');
+    if(!a)return;
+    e.preventDefault();
+    var t=$('#politica-privacidad');
+    if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+})();
 
 /* ---- Tema claro/oscuro ---- */
 var root=document.documentElement;
@@ -1268,8 +1363,21 @@ function animar(els,destino){
     if(p<1)requestAnimationFrame(paso);
   })(t0);
 }
+/* Protección contra reinicios: si el servicio devuelve un número menor que BASE, se asume que
+   se reinició y se suma BASE. Además, cada navegador recuerda el mayor número visto y nunca muestra uno menor.
+   Actualice BASE de vez en cuando con el conteo real más reciente. */
+var BASE=311;
+function protegido(r){
+  var n=r.n;
+  if(!r.global||n<BASE)n=BASE+n;
+  try{
+    var k=NAMESPACE+':max',m=parseInt(localStorage.getItem(k),10)||0;
+    if(n<m)n=m;else localStorage.setItem(k,n);
+  }catch(e){}
+  return n;
+}
 registrar().then(function(r){
-  animar([].slice.call(document.querySelectorAll('.visit-count')),r.n);
+  animar([].slice.call(document.querySelectorAll('.visit-count')),protegido(r));
   [].slice.call(document.querySelectorAll('.visit-chip,.visit-box')).forEach(function(el){
     el.title=r.global?'Visitas totales al sitio':'Contador local de este navegador';
   });
